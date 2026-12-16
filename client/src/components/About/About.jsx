@@ -1,18 +1,11 @@
 import { motion } from 'framer-motion';
+import { aboutSection, personalData } from '../../data/portfolioData';
 import { downloadCV } from '../../utils/downloadCV';
 
 const About = () => {
   const handleDownload = async () => {
-    await downloadCV('Ashenafi_Sileshi_Resume.pdf');
+    await downloadCV(personalData.resumeFileName);
   };
-
-  const detailsList = [
-    { label: "Location", value: "Addis Ababa, Ethiopia" },
-    { label: "Availability", value: "Open to work", isLive: true },
-    { label: "Experience", value: "3+ years" },
-    { label: "Education", value: "Software Engineering, KIOT" },
-    { label: "Focus", value: "ERP · SaaS · Full-Stack Systems" },
-  ];
 
   return (
     <section id="about" className="py-20 lg:py-28 border-b border-slate-800/80 bg-canvas relative">
@@ -24,17 +17,16 @@ const About = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="section-label">
-            <b className="text-white">01</b> &middot; About
+          <span className="section-label text-marketing">
+            <b className="text-white">{aboutSection.number}</b> &middot; {aboutSection.label}
           </span>
           <h2 className="section-title max-w-2xl">
-            Reliable software for real operations.
+            {aboutSection.heading}
           </h2>
         </motion.div>
 
         {/* 2-Column Editorial Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
           {/* Left Narrative Content */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -43,36 +35,37 @@ const About = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="md:col-span-7 space-y-5 text-slate-400 text-base sm:text-[1.0625rem] leading-[1.75]"
           >
-            <p>
-              I help businesses build and scale the digital systems they run on: ERP platforms, multi-tenant SaaS applications, and the backend automation that ties their tools together.
-            </p>
-            <p>
-              Clients and teams usually come to me with one of three challenges: their operational data lives across multiple fragmented tools that don&apos;t synchronize, critical workflows that should be automated are still managed manually, or an application built for early testing starts falling over under real user traffic.
-            </p>
-            <p>
-              I build the engineering that resolves this: relational database schemas that make sense in <strong className="text-white font-medium">PostgreSQL and MySQL</strong>, performant backend services in <strong className="text-white font-medium">Node.js, Express, and Laravel</strong>, and responsive user interfaces in <strong className="text-white font-medium">React and Tailwind CSS</strong>.
-            </p>
-            <p>
-              Currently completing my third year of Software Engineering at <strong className="text-white font-medium">Kombolcha Institute of Technology (KIOT)</strong>, I bridge core computer science principles with practical production execution.
-            </p>
+            {aboutSection.paragraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
 
-            <div className="pt-4 flex flex-wrap gap-4">
+            {/* Bridge Box: I also build the platform */}
+            <div className="p-5 rounded-2xl bg-[#0e1538] border border-slate-800">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-accent font-semibold mb-2">
+                {aboutSection.platformBridgeTitle}
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                {aboutSection.platformBridgeParagraph}
+              </p>
+            </div>
+
+            <div className="pt-2 flex flex-wrap gap-4">
+              <a
+                href={`#${aboutSection.primaryCtaTarget}`}
+                className="btn btn-marketing"
+              >
+                <span>{aboutSection.primaryCtaLabel}</span>
+              </a>
               <button
                 onClick={handleDownload}
-                className="btn btn-primary"
-              >
-                <span>Download Resume</span>
-              </button>
-              <a
-                href="#contact"
                 className="btn btn-ghost"
               >
-                <span>Get in touch</span>
-              </a>
+                <span>{aboutSection.secondaryCtaLabel}</span>
+              </button>
             </div>
           </motion.div>
 
-          {/* Right Metadata Card matching reference */}
+          {/* Right Metadata Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -81,12 +74,16 @@ const About = () => {
             className="md:col-span-5 md:col-start-8"
           >
             <dl className="flex flex-col divide-y divide-slate-800/80 border-y border-slate-800/80">
-              {detailsList.map((item, idx) => (
+              {aboutSection.detailsList.map((item, idx) => (
                 <div key={idx} className="py-4">
-                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-slate-500">
+                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-slate-400">
                     {item.label}
                   </dt>
-                  <dd className="mt-1.5 flex items-center gap-2 text-white text-[0.9375rem]">
+                  <dd
+                    className={`mt-1.5 flex items-center gap-2 text-[0.9375rem] ${
+                      item.isMarketing ? 'text-marketing font-semibold' : 'text-white'
+                    }`}
+                  >
                     {item.isLive && <span className="status-dot" />}
                     <span>{item.value}</span>
                   </dd>
@@ -94,7 +91,30 @@ const About = () => {
               ))}
             </dl>
           </motion.div>
+        </div>
 
+        {/* 3 Value Cards: Strategy, Creative, Data */}
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {aboutSection.valueCards.map((card, idx) => (
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              className="bg-[#0e1538] rounded-2xl p-6 border border-[var(--accent-marketing)]/30"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[var(--accent-marketing)]/15 border border-[var(--accent-marketing)]/30 text-marketing flex items-center justify-center text-lg mb-4">
+                <i className={`bi ${card.icon}`} aria-hidden="true"></i>
+              </div>
+              <h3 className="font-display text-lg font-bold text-white mb-2">
+                {card.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                {card.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

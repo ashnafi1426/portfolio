@@ -1,15 +1,15 @@
 {
-  "short_name": "Ashenafi Portfolio",
-  "name": "Ashenafi Sileshi - Full Stack Developer Portfolio",
+  "short_name": "Ashenafi.S",
+  "name": "Ashenafi Sileshi - Social Media Manager & Full-Stack Developer",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0a0e27",
+  "background_color": "#0a0e27"
 }

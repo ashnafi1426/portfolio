@@ -1,5 +1,7 @@
 # CV/Resume Setup Instructions
 
+> **Important Note (Title & Positioning Update):** Regenerate `pro.pdf` with your new multi-role title (**Social Media Manager & Full-Stack / Mobile Developer**) and social media experience/metrics. The site also provides a **Download Verified CV** dropdown with **Social Media Manager CV** and **Developer CV** variants (currently both point to `/cv/pro.pdf`; you can optionally add `smm-cv.pdf` and `dev-cv.pdf` in `public/cv/` and update `cvVariants` in `src/data/portfolioData.js`).
+
 ## Problem
 The `pro.pdf` file was corrupted (only 1.7 KB) and has been removed.
 

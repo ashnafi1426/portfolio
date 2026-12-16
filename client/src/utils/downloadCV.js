@@ -3,8 +3,10 @@
  * Works across all browsers and handles fallbacks
  */
 
-export const downloadCV = async (fileName = 'Ashenafi_Sileshi_Resume.pdf') => {
-  const pdfPath = '/cv/pro.pdf';
+export const downloadCV = async (
+  fileName = 'Ashenafi_Sileshi_Resume.pdf',
+  pdfPath = '/cv/pro.pdf'
+) => {
   
   try {
     // Method 1: Fetch and download as blob (most reliable)

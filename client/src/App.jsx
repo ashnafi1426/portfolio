@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { RoleProvider } from './context/RoleContext';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import Home from './pages/Home/Home';
@@ -14,7 +15,8 @@ function App() {
   return (
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ThemeProvider>
-        <AuthProvider>
+        <RoleProvider>
+          <AuthProvider>
           <div className="App min-h-screen flex flex-col bg-slate-50 dark:bg-[#0a0e1a] text-slate-900 dark:text-slate-100 transition-colors duration-300">
             <Routes>
               {/* Public Routes */}
@@ -47,7 +49,8 @@ function App() {
             </Routes>
             <ScrollToTop />
           </div>
-        </AuthProvider>
+          </AuthProvider>
+        </RoleProvider>
       </ThemeProvider>
     </Router>
   );

@@ -41,6 +41,7 @@ export default {
         accent: {
           DEFAULT: '#ff5a36',
           coral: '#ff5a36',
+          marketing: '#ff5a36',
           blue: '#38bdf8',
         },
       },

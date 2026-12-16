@@ -1,6 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../../context/ThemeContext';
-import { personalData } from '../../data/portfolioData';
+import { brandConfig, personalData } from '../../data/portfolioData';
+import RoleSwitcher from '../RoleSwitcher/RoleSwitcher';
+
+const HEADER_NAV_LINKS = [
+  { id: 'home', label: 'Home' },
+  { id: 'case-studies', label: 'Case Studies' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+];
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,7 +26,7 @@ const Header = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
 
-      const sections = ['home', 'about', 'projects', 'skills', 'process', 'services', 'contact'];
+      const sections = HEADER_NAV_LINKS.map((link) => link.id);
       const scrollPos = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -34,7 +46,6 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close theme menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (themeMenuRef.current && !themeMenuRef.current.contains(event.target)) {
@@ -57,15 +68,6 @@ const Header = () => {
     }
   };
 
-  const navLinks = [
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Work' },
-    { id: 'skills', label: 'Stack' },
-    { id: 'process', label: 'Process' },
-    { id: 'services', label: 'Services' },
-    { id: 'contact', label: 'Contact' },
-  ];
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -74,31 +76,30 @@ const Header = () => {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav aria-label="Main Navigation" className="container-site flex items-center justify-between h-16 sm:h-20">
-        
-        {/* Brand Wordmark with chip logo */}
+      <nav aria-label="Main Navigation" className="container-site flex items-center justify-between gap-3 h-16 sm:h-20">
+        {/* Brand Wordmark */}
         <button
           onClick={() => scrollToSection('home')}
-          className="flex items-center gap-2.5 font-mono text-sm sm:text-[0.9375rem] font-semibold text-white tracking-tight group focus:outline-none"
-          aria-label="Ashenafi Sileshi, home"
+          className="flex items-center gap-2.5 font-mono text-sm sm:text-[0.9375rem] font-semibold text-white tracking-tight group rounded-lg shrink-0"
+          aria-label={`${personalData.name}, home`}
         >
-          <div className="w-8 h-8 rounded-lg bg-[#0e1635] border border-cyan-500/40 flex items-center justify-center text-accent font-mono text-xs font-bold shadow-[0_0_12px_var(--accent-alpha)] transition-shadow">
-            <span className="tracking-tighter">AS</span>
+          <div className="w-8 h-8 rounded-lg bg-[#0e1635] border border-[var(--accent-marketing)]/50 flex items-center justify-center text-marketing font-mono text-xs font-bold shadow-[0_0_12px_var(--accent-marketing-alpha)] transition-shadow">
+            <span className="tracking-tighter">{brandConfig.initials}</span>
           </div>
-          <span>
-            ashenafi<span className="text-accent">.</span>sileshi
+          <span className="hidden sm:inline">
+            {brandConfig.wordmarkLeft}<span className="text-marketing">.</span>{brandConfig.wordmarkRight}
           </span>
         </button>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-7 xl:gap-8">
-          {navLinks.map((link) => {
+        <div className="hidden xl:flex items-center gap-5">
+          {HEADER_NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className={`text-[0.9375rem] font-medium transition-colors focus:outline-none ${
+                className={`text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-white font-semibold'
                     : 'text-slate-400 hover:text-white'
@@ -110,14 +111,17 @@ const Header = () => {
           })}
         </div>
 
-        {/* Right CTA & Controls */}
-        <div className="flex items-center gap-2.5 sm:gap-3 relative" ref={themeMenuRef}>
-          
+        {/* Right Controls: Role Switcher (Desktop) + Theme Picker + Mobile Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3 relative" ref={themeMenuRef}>
+          <div className="hidden md:block">
+            <RoleSwitcher />
+          </div>
+
           {/* Theme Palette Button with Popover */}
           <div className="relative">
             <button
               onClick={() => setIsThemeOpen(!isThemeOpen)}
-              className={`p-2 rounded-lg transition-colors focus:outline-none ${
+              className={`p-2 rounded-lg transition-colors ${
                 isThemeOpen
                   ? 'text-white bg-slate-800/80 ring-1 ring-slate-700'
                   : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -134,15 +138,12 @@ const Header = () => {
               </svg>
             </button>
 
-            {/* Reference Theme Picker Dropdown Popover */}
             {isThemeOpen && (
               <div className="absolute right-0 top-full mt-3 w-[290px] sm:w-[316px] rounded-[22px] p-4 sm:p-5 bg-[#0b1022]/95 backdrop-blur-2xl border border-slate-700/60 shadow-2xl shadow-black/80 z-50 animate-fade-in">
-                {/* Header title */}
                 <div className="font-mono text-[11px] font-semibold text-slate-400 tracking-[0.28em] uppercase mb-3.5 px-0.5">
                   T H E M E
                 </div>
 
-                {/* 2 Rows of 4 Themes */}
                 <div className="grid grid-cols-4 gap-2">
                   {themes.map((t) => {
                     const isSelected = currentTheme === t.id;
@@ -150,7 +151,7 @@ const Header = () => {
                       <button
                         key={t.id}
                         onClick={() => selectTheme(t.id)}
-                        className={`group flex flex-col items-center p-1.5 rounded-xl transition-all duration-150 focus:outline-none ${
+                        className={`group flex flex-col items-center p-1.5 rounded-xl transition-all duration-150 ${
                           isSelected
                             ? 'border bg-white/[0.02]'
                             : 'border border-transparent hover:bg-white/[0.04]'
@@ -160,12 +161,10 @@ const Header = () => {
                         }}
                         aria-label={`Select ${t.name} theme`}
                       >
-                        {/* Theme Preview Square */}
                         <div
                           className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg relative flex items-center justify-center transition-transform group-hover:scale-[1.02]"
                           style={{ backgroundColor: t.canvas }}
                         >
-                          {/* Checkmark in top left when selected */}
                           {isSelected && (
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -182,15 +181,11 @@ const Header = () => {
                               <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
                           )}
-
-                          {/* Accent dot in bottom right */}
                           <span
                             className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full absolute bottom-1.5 right-1.5 shadow-sm"
                             style={{ backgroundColor: t.dot }}
                           />
                         </div>
-
-                        {/* Theme Name label */}
                         <span className={`text-[11px] font-mono mt-1.5 leading-tight transition-colors ${
                           isSelected ? 'text-white font-medium' : 'text-slate-400 group-hover:text-slate-200'
                         }`}>
@@ -204,19 +199,11 @@ const Header = () => {
             )}
           </div>
 
-          {/* Dynamic Solid "Get in touch" Button */}
-          <button
-            onClick={() => scrollToSection('contact')}
-            className="hidden sm:inline-flex btn btn-primary text-xs sm:text-sm font-semibold py-2 px-4 rounded-lg"
-          >
-            Get in touch
-          </button>
-
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/60 transition-colors focus:outline-none"
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            className="xl:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/60 transition-colors"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
           >
             <i className={`text-xl ${isMobileMenuOpen ? 'bi bi-x-lg' : 'bi bi-list'}`}></i>
@@ -226,14 +213,22 @@ const Header = () => {
 
       {/* Mobile Drawer Navigation */}
       <div
-        className={`lg:hidden transition-all duration-300 ease-in-out overflow-hidden border-b ${
+        className={`xl:hidden transition-all duration-300 ease-in-out overflow-hidden border-b ${
           isMobileMenuOpen
-            ? 'max-h-[600px] opacity-100 bg-[#0a0e27] border-slate-800 shadow-2xl shadow-black/90'
+            ? 'max-h-[720px] opacity-100 bg-[#0a0e27] border-slate-800 shadow-2xl shadow-black/90'
             : 'max-h-0 opacity-0 border-transparent pointer-events-none'
         }`}
       >
         <div className="container-site py-4 space-y-2">
-          {navLinks.map((link) => (
+          {/* Mobile Role Switcher */}
+          <div className="pb-3 border-b border-slate-800">
+            <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-2">
+              Portfolio Focus
+            </span>
+            <RoleSwitcher fullWidth />
+          </div>
+
+          {HEADER_NAV_LINKS.map((link) => (
             <button
               key={link.id}
               onClick={() => scrollToSection(link.id)}
@@ -266,45 +261,14 @@ const Header = () => {
             </div>
           </div>
 
-          {/* Mobile Social Links */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-center gap-4 px-3 py-1">
-            <a
-              href={personalData.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-[#0e1538] border border-slate-800 text-slate-400 hover:text-white text-sm"
-              aria-label="GitHub profile"
-            >
-              <i className="bi bi-github"></i>
-            </a>
-            <a
-              href={personalData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-[#0e1538] border border-slate-800 text-slate-400 hover:text-white text-sm"
-              aria-label="LinkedIn profile"
-            >
-              <i className="bi bi-linkedin"></i>
-            </a>
-            <a
-              href={personalData.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-[#0e1538] border border-slate-800 text-slate-400 hover:text-white text-sm"
-              aria-label="Telegram chat"
-            >
-              <i className="bi bi-telegram"></i>
-            </a>
-          </div>
-
           <div className="pt-2">
-            <a
-              href={`mailto:${personalData.email}`}
-              className="btn btn-primary w-full text-center py-2.5 text-sm"
+            <button
+              onClick={() => scrollToSection(brandConfig.headerCta.target)}
+              className="btn btn-marketing w-full text-center py-2.5 text-sm"
             >
-              <span>Send Email Directly</span>
-              <i className="bi bi-envelope-fill ml-2 text-xs"></i>
-            </a>
+              <span>{brandConfig.headerCta.label}</span>
+              <i className="bi bi-arrow-right ml-2 text-xs"></i>
+            </button>
           </div>
         </div>
       </div>

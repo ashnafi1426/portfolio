@@ -1,43 +1,22 @@
 # CV/Resume Directory
 
-## Instructions
+## Positioning Update
+Your portfolio now positions you as **Social Media Manager & Full-Stack / Mobile Developer**.
+Keep `pro.pdf` in this directory and regenerate it with your updated title, social media case studies, and engineering experience.
 
-Place your resume PDF file in this directory with the name `pro.pdf`
+## CV Variants
+The Resume section download dropdown offers two variants:
+1. **Social Media Manager CV** (downloads as `Ashenafi_Sileshi_Social_Media_Manager_CV.pdf`)
+2. **Developer CV** (downloads as `Ashenafi_Sileshi_Developer_CV.pdf`)
 
-### Steps:
+Both currently serve `/cv/pro.pdf` by default. If you export separate PDFs later (`smm-cv.pdf` and `dev-cv.pdf`), place them here and update `cvVariants` in `src/data/portfolioData.js`.
 
-1. **Prepare your resume PDF**
-   - Make sure it's a valid PDF file
-   - Recommended size: Under 5 MB
-   - File should be named: `pro.pdf`
-
-2. **Add the file**
-   - Copy your resume PDF to this directory: `portfolio/client/public/cv/`
-   - Rename it to: `pro.pdf`
-
-3. **Verify it works**
-   - Start the dev server: `npm run dev`
-   - Visit: `http://localhost:3000/cv/pro.pdf`
-   - You should see your resume in the browser
-   - Test the download buttons on your portfolio site
-
-### Current Status
-
-❌ **No PDF file found**
-
-Please add your `pro.pdf` file to this directory.
-
-### File Location
-
-```
+## File Location
+```text
 portfolio/client/public/cv/pro.pdf
 ```
 
-### Download Filename
-
-When users download your resume, it will be saved as:
-```
-Ashenafi_Sileshi_Resume.pdf
-```
-
-This is configured in the download utility function.
+## Verify It Works
+1. Start the dev server: `npm run dev`
+2. Visit `/cv/pro.pdf` in your browser to confirm it loads cleanly.
+3. Test both options in the **Download Verified CV** dropdown in the Resume section.
