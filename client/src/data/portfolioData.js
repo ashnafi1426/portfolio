@@ -99,10 +99,10 @@ export const personalData = {
   },
   /** Primary marketing stats (populate from verified campaign screenshots). */
   stats: [
-    { label: "FOLLOWERS GROWN", value: "TODO_FOLLOWERS_GROWN", isMarketing: true },
-    { label: "ACCOUNTS MANAGED", value: "TODO_ACCOUNTS_MANAGED", isMarketing: true },
-    { label: "CAMPAIGNS RUN", value: "TODO_CAMPAIGNS_RUN", isMarketing: true },
-    { label: "AVG. ENGAGEMENT LIFT", value: "TODO_AVG_ENGAGEMENT_LIFT", isMarketing: true },
+    { label: "Followers Grown", value: "TODO_FOLLOWERS_GROWN", icon: "bi-people", isMarketing: true },
+    { label: "Accounts Managed", value: "TODO_ACCOUNTS_MANAGED", icon: "bi-bar-chart-fill", isMarketing: true },
+    { label: "Campaigns Run", value: "TODO_CAMPAIGNS_RUN", icon: "bi-megaphone", isMarketing: true },
+    { label: "Avg. Engagement Lift", value: "TODO_AVG_ENGAGEMENT_LIFT", icon: "bi-graph-up-arrow", isMarketing: true },
   ],
   /** Separate verified engineering stats. */
   devStats: [

@@ -99,13 +99,19 @@ const Header = () => {
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'text-white font-semibold'
+                    ? 'text-marketing font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {link.label}
+                {isActive && (
+                  <span
+                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[var(--accent-marketing)]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
