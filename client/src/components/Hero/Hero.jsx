@@ -149,27 +149,34 @@ const Hero = () => {
               transition={{ duration: 0.45, delay: 0.2 }}
               className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-2xl mb-8"
             >
-              {marketingKpis.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="px-4 py-3.5 rounded-2xl bg-[#0e1538]/95 border border-slate-800 shadow-sm flex items-center gap-3.5"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[var(--accent-marketing)]/10 border border-[var(--accent-marketing)]/25 flex items-center justify-center text-marketing shrink-0">
-                    <i className={`bi ${stat.icon || 'bi-graph-up'} text-base`} aria-hidden="true"></i>
+              {marketingKpis.map((stat) => {
+                const isTodo = String(stat.value || '').startsWith('TODO_');
+                return (
+                  <div
+                    key={stat.label}
+                    className="px-4 py-3.5 rounded-2xl bg-[#0e1538]/95 border border-slate-800 shadow-sm flex items-center gap-3.5"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-[var(--accent-marketing)]/10 border border-[var(--accent-marketing)]/25 flex items-center justify-center text-marketing shrink-0">
+                      <i className={`bi ${stat.icon || 'bi-graph-up'} text-base`} aria-hidden="true"></i>
+                    </div>
+                    <div className="min-w-0">
+                      <dd
+                        className={
+                          isTodo
+                            ? 'font-mono text-[11px] font-semibold text-marketing break-all leading-tight'
+                            : 'font-display text-lg sm:text-xl font-bold text-white truncate'
+                        }
+                        title={stat.value}
+                      >
+                        {stat.value}
+                      </dd>
+                      <dt className="text-[11px] font-sans text-slate-400 truncate mt-0.5">
+                        {stat.label}
+                      </dt>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <dd
-                      className="font-display text-lg sm:text-xl font-bold text-white truncate"
-                      title={stat.value}
-                    >
-                      {stat.value}
-                    </dd>
-                    <dt className="text-[11px] font-sans text-slate-400 truncate">
-                      {stat.label}
-                    </dt>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </motion.dl>
 
             {/* CTAs: Primary, Secondary, Tertiary */}

@@ -68,15 +68,20 @@ const Header = () => {
     }
   };
 
+  const isLight = currentTheme === 'light';
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen
-          ? 'bg-[#0a0e27] backdrop-blur-md border-b border-slate-800/80 shadow-md'
-          : 'bg-transparent border-b border-transparent'
-      }`}
-    >
-      <nav aria-label="Main Navigation" className="container-site flex items-center justify-between gap-3 h-16 sm:h-20">
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+      <nav
+        aria-label="Main Navigation"
+        className={`pointer-events-auto max-w-7xl mx-auto px-4 sm:px-6 rounded-2xl border backdrop-blur-md transition-all duration-300 flex items-center justify-between gap-3 h-14 sm:h-16 ${
+          isLight
+            ? 'bg-white/95 border-slate-200/90 shadow-sm'
+            : isScrolled || isMobileMenuOpen
+              ? 'bg-[#0a0e27]/95 border-slate-800/80 shadow-md'
+              : 'bg-[#0a0e27]/75 border-slate-800/60 shadow-sm'
+        }`}
+      >
         {/* Brand Wordmark */}
         <button
           onClick={() => scrollToSection('home')}
