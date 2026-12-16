@@ -5,11 +5,8 @@ import RoleSwitcher from '../RoleSwitcher/RoleSwitcher';
 
 const HEADER_NAV_LINKS = [
   { id: 'home', label: 'Home' },
-  { id: 'case-studies', label: 'Case Studies' },
+  { id: 'case-studies', label: 'Work' },
   { id: 'services', label: 'Services' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'mobile', label: 'Mobile' },
-  { id: 'skills', label: 'Skills' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -24,7 +21,7 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
 
       const sections = HEADER_NAV_LINKS.map((link) => link.id);
       const scrollPos = window.scrollY + 200;
@@ -71,33 +68,32 @@ const Header = () => {
   const isLight = currentTheme === 'light';
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isLight
+          ? isScrolled || isMobileMenuOpen
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
+            : 'bg-white/80 backdrop-blur-sm border-b border-transparent'
+          : isScrolled || isMobileMenuOpen
+            ? 'bg-[#0a0e27]/95 backdrop-blur-md border-b border-slate-800/80 shadow-md'
+            : 'bg-transparent border-b border-transparent'
+      }`}
+    >
       <nav
         aria-label="Main Navigation"
-        className={`pointer-events-auto max-w-7xl mx-auto px-4 sm:px-6 rounded-2xl border backdrop-blur-md transition-all duration-300 flex items-center justify-between gap-3 h-14 sm:h-16 ${
-          isLight
-            ? 'bg-white/95 border-slate-200/90 shadow-sm'
-            : isScrolled || isMobileMenuOpen
-              ? 'bg-[#0a0e27]/95 border-slate-800/80 shadow-md'
-              : 'bg-[#0a0e27]/75 border-slate-800/60 shadow-sm'
-        }`}
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 h-16 sm:h-20"
       >
-        {/* Brand Wordmark */}
+        {/* Clean Brand Wordmark */}
         <button
           onClick={() => scrollToSection('home')}
-          className="flex items-center gap-2.5 font-mono text-sm sm:text-[0.9375rem] font-semibold text-white tracking-tight group rounded-lg shrink-0"
+          className="font-display text-base sm:text-lg font-bold text-white tracking-tight rounded-lg shrink-0"
           aria-label={`${personalData.name}, home`}
         >
-          <div className="w-8 h-8 rounded-lg bg-[#0e1635] border border-[var(--accent-marketing)]/50 flex items-center justify-center text-marketing font-mono text-xs font-bold shadow-[0_0_12px_var(--accent-marketing-alpha)] transition-shadow">
-            <span className="tracking-tighter">{brandConfig.initials}</span>
-          </div>
-          <span className="hidden sm:inline">
-            {brandConfig.wordmarkLeft}<span className="text-marketing">.</span>{brandConfig.wordmarkRight}
-          </span>
+          {brandConfig.wordmarkLeft}<span className="text-marketing">.</span>{brandConfig.wordmarkRight}
         </button>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden xl:flex items-center gap-5">
+        {/* Center Desktop Navigation Links */}
+        <div className="hidden md:flex items-center gap-7">
           {HEADER_NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -122,20 +118,24 @@ const Header = () => {
           })}
         </div>
 
-        {/* Right Controls: Role Switcher (Desktop) + Theme Picker + Mobile Toggle */}
-        <div className="flex items-center gap-2 sm:gap-3 relative" ref={themeMenuRef}>
-          <div className="hidden md:block">
-            <RoleSwitcher />
-          </div>
+        {/* Right Controls: Hire Me CTA + Theme Picker + Mobile Toggle */}
+        <div className="flex items-center gap-2.5 relative" ref={themeMenuRef}>
+          <button
+            type="button"
+            onClick={() => scrollToSection('contact')}
+            className="hidden sm:inline-flex btn btn-marketing text-xs sm:text-sm py-2 px-5 rounded-lg font-semibold"
+          >
+            Hire Me
+          </button>
 
-          {/* Theme Palette Button with Popover */}
+          {/* Theme Palette Button */}
           <div className="relative">
             <button
               onClick={() => setIsThemeOpen(!isThemeOpen)}
               className={`p-2 rounded-lg transition-colors ${
                 isThemeOpen
-                  ? 'text-white bg-slate-800/80 ring-1 ring-slate-700'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                  ? 'text-white bg-slate-800/80'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/40'
               }`}
               aria-label="Change color theme"
               aria-expanded={isThemeOpen}
@@ -150,7 +150,7 @@ const Header = () => {
             </button>
 
             {isThemeOpen && (
-              <div className="absolute right-0 top-full mt-3 w-[290px] sm:w-[316px] rounded-[22px] p-4 sm:p-5 bg-[#0b1022]/95 backdrop-blur-2xl border border-slate-700/60 shadow-2xl shadow-black/80 z-50 animate-fade-in">
+              <div className="absolute right-0 top-full mt-3 w-[290px] sm:w-[316px] rounded-[22px] p-4 sm:p-5 bg-[#0b1022]/95 backdrop-blur-2xl border border-slate-700/60 shadow-2xl shadow-black/80 z-50">
                 <div className="font-mono text-[11px] font-semibold text-slate-400 tracking-[0.28em] uppercase mb-3.5 px-0.5">
                   T H E M E
                 </div>
@@ -173,7 +173,7 @@ const Header = () => {
                         aria-label={`Select ${t.name} theme`}
                       >
                         <div
-                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg relative flex items-center justify-center transition-transform group-hover:scale-[1.02]"
+                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg relative flex items-center justify-center transition-transform group-hover:scale-[1.02] border border-slate-700/30"
                           style={{ backgroundColor: t.canvas }}
                         >
                           {isSelected && (
@@ -213,7 +213,7 @@ const Header = () => {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="xl:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/60 transition-colors"
+            className="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/30 transition-colors"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
           >
@@ -224,14 +224,13 @@ const Header = () => {
 
       {/* Mobile Drawer Navigation */}
       <div
-        className={`xl:hidden transition-all duration-300 ease-in-out overflow-hidden border-b ${
+        className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden border-b ${
           isMobileMenuOpen
-            ? 'max-h-[720px] opacity-100 bg-[#0a0e27] border-slate-800 shadow-2xl shadow-black/90'
+            ? 'max-h-[700px] opacity-100 bg-[#0a0e27] border-slate-800 shadow-2xl'
             : 'max-h-0 opacity-0 border-transparent pointer-events-none'
         }`}
       >
-        <div className="container-site py-4 space-y-2">
-          {/* Mobile Role Switcher */}
+        <div className="max-w-6xl mx-auto px-4 py-4 space-y-2">
           <div className="pb-3 border-b border-slate-800">
             <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-2">
               Portfolio Focus
@@ -250,35 +249,12 @@ const Header = () => {
             </button>
           ))}
 
-          {/* Mobile Theme selector strip */}
-          <div className="pt-3 border-t border-slate-800">
-            <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest block mb-2 px-3">
-              Theme Palette
-            </span>
-            <div className="grid grid-cols-4 gap-2 px-3 pb-3">
-              {themes.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => selectTheme(t.id)}
-                  className={`p-2 rounded-lg border text-center flex flex-col items-center gap-1 ${
-                    currentTheme === t.id ? 'border-accent bg-white/[0.06]' : 'border-slate-800'
-                  }`}
-                  style={{ backgroundColor: t.canvas }}
-                >
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: t.dot }} />
-                  <span className="text-[10px] font-mono text-slate-300">{t.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="pt-2">
             <button
-              onClick={() => scrollToSection(brandConfig.headerCta.target)}
+              onClick={() => scrollToSection('contact')}
               className="btn btn-marketing w-full text-center py-2.5 text-sm"
             >
-              <span>{brandConfig.headerCta.label}</span>
-              <i className="bi bi-arrow-right ml-2 text-xs"></i>
+              Hire Me
             </button>
           </div>
         </div>

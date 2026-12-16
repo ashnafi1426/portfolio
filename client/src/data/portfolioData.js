@@ -48,14 +48,14 @@ export const personalData = {
     { id: "fullstack", label: "Full-Stack Developer" },
     { id: "mobile", label: "Mobile App Developer" },
   ],
-  availabilityBadge: "Available for brand growth, campaigns & dev projects",
+  availabilityBadge: "Available for new projects",
   headlineParts: {
     prefix: "Growing brands through ",
     highlight: "social strategy",
     suffix: " — backed by full-stack & mobile engineering.",
   },
   headline:
-    "Growing brands through social strategy — backed by full-stack & mobile engineering.",
+    "I help brands grow online with smart social strategy and well-built apps.",
   headlineVariants: {
     smmFirst:
       "Growing brands through social strategy — backed by full-stack & mobile engineering.",
