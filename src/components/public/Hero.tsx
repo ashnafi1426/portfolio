@@ -35,10 +35,8 @@ export function Hero({ profile }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative flex items-center pt-12 pb-14 lg:pt-16 lg:pb-20 overflow-hidden bg-white dark:bg-[#09090b] text-zinc-950 dark:text-white border-b border-zinc-200 dark:border-zinc-800/80"
+      className="relative flex items-center pt-6 pb-12 lg:pt-8 lg:pb-16 overflow-hidden bg-white dark:bg-[#09090b] text-zinc-950 dark:text-white border-b border-zinc-200 dark:border-zinc-800/80"
     >
-      <div className="absolute inset-0 hero-grid-bg opacity-75 pointer-events-none" />
-      <div className="hero-aurora" aria-hidden="true" />
 
       <aside
         className="hidden lg:flex social-rail flex-col items-center z-40"
