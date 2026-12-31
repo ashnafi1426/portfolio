@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { toServiceSlug } from '@/lib/slug';
 
 type ServiceItem = {
   id: string;
@@ -96,13 +98,19 @@ export function Services({ services }: { services: ServiceItem[] }) {
                   </div>
                 )}
 
-                <div className="pt-2">
-                  <a
-                    href="#contact"
+                <div className="pt-2 flex items-center justify-between gap-2">
+                  <Link
+                    href={`/services/${toServiceSlug(service.title)}`}
                     className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-accent hover:underline"
                   >
-                    <span>Start a project</span>
+                    <span>View service</span>
                     <span>&rarr;</span>
+                  </Link>
+                  <a
+                    href="#contact"
+                    className="text-xs font-mono text-zinc-500 hover:text-zinc-950 dark:hover:text-white"
+                  >
+                    Get quote
                   </a>
                 </div>
               </div>

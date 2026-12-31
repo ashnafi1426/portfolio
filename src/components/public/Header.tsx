@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ChevronDown, ArrowUpRight, Menu, X, FileDown, Sun, Moon, Globe } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
+import { toServiceSlug } from '@/lib/slug';
 
 type HeaderProps = {
   cvUrl?: string | null;
@@ -151,14 +153,14 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
                     All Services
                   </button>
                   {services.map((s) => (
-                    <button
+                    <Link
                       key={s.id}
-                      type="button"
-                      onClick={() => scrollToSection(`service-${s.id}`)}
-                      className="w-full text-left px-5 py-2.5 text-sm text-zinc-200 hover:text-white hover:bg-white/5 transition-colors"
+                      href={`/services/${toServiceSlug(s.title)}`}
+                      onClick={() => setIsServicesOpen(false)}
+                      className="block w-full text-left px-5 py-2.5 text-sm text-zinc-200 hover:text-white hover:bg-white/5 transition-colors"
                     >
                       {s.title}
-                    </button>
+                    </Link>
                   ))}
                 </div>
               </div>
