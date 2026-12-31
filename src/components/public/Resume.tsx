@@ -77,7 +77,7 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
           {cvUrl && (
             <a
               href={cvUrl}
-              download="Ashenafi_Sileshi_Resume.pdf"
+              download="Ashenafi_Sileshi_CV.jpg"
               className="btn btn-primary self-start md:self-auto shrink-0"
             >
               <span>Download Verified CV</span>

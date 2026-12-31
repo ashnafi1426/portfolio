@@ -60,7 +60,7 @@ export default async function HomePage() {
     githubUrl: 'https://github.com/ashnafi1426',
     linkedinUrl: 'https://www.linkedin.com/in/ashenafi-sileshi-3736aa362/',
     telegramUrl: 'https://t.me/ashe1426',
-    cvUrl: '/cv/pro.pdf',
+    cvUrl: '/cv/Ashenafi_Sileshi_CV.jpg',
     yearsExperience: '3+',
     systemsShipped: '10+',
     clientSatisfaction: '100%',

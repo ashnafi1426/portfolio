@@ -22,7 +22,7 @@ export default async function AdminProfilePage() {
     githubUrl: '',
     linkedinUrl: '',
     telegramUrl: '',
-    cvUrl: '/cv/pro.pdf',
+    cvUrl: '/cv/Ashenafi_Sileshi_CV.jpg',
     yearsExperience: '3+',
     systemsShipped: '10+',
     clientSatisfaction: '100%',

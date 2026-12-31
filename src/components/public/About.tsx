@@ -57,7 +57,7 @@ export function About({ profile }: AboutProps) {
               {profile.cvUrl && (
                 <a
                   href={profile.cvUrl}
-                  download="Ashenafi_Sileshi_Resume.pdf"
+                  download="Ashenafi_Sileshi_CV.jpg"
                   className="btn btn-primary"
                 >
                   <span>Download Resume</span>

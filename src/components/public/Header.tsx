@@ -152,6 +152,7 @@ export function Header({ cvUrl }: HeaderProps) {
           {cvUrl && (
             <a
               href={cvUrl}
+              download="Ashenafi_Sileshi_CV.jpg"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 bg-white/[0.03] transition-colors"
