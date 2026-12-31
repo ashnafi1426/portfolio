@@ -28,14 +28,22 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
       <div className="container-site">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800/60">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center rounded-xl bg-white px-3 py-1.5 border border-zinc-200 dark:border-white/15 shadow-sm">
+            <div className="inline-flex items-center">
               <Image
                 src="/images/brand-logo.png"
                 alt="Ashenafi Sileshi"
                 width={624}
                 height={136}
                 unoptimized
-                className="h-7 w-auto block object-contain"
+                className="h-7 sm:h-8 w-auto block dark:hidden object-contain"
+              />
+              <Image
+                src="/images/brand-logo-dark.png"
+                alt="Ashenafi Sileshi"
+                width={624}
+                height={136}
+                unoptimized
+                className="h-7 sm:h-8 w-auto hidden dark:block object-contain"
               />
             </div>
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 max-w-sm">

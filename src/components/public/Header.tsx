@@ -85,7 +85,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
       >
         <button
           onClick={() => scrollToSection('home')}
-          className="inline-flex items-center rounded-lg bg-white px-2.5 py-1 border border-zinc-200 dark:border-white/15 shadow-sm hover:bg-zinc-50 transition-all focus:outline-none shrink-0"
+          className="inline-flex items-center py-1 transition-opacity hover:opacity-90 focus:outline-none shrink-0"
           aria-label="Ashenafi Sileshi, home"
         >
           <Image
@@ -94,7 +94,16 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
             width={624}
             height={136}
             unoptimized
-            className="h-6 sm:h-7 w-auto block object-contain"
+            className="h-7 sm:h-8 w-auto block dark:hidden object-contain"
+            priority
+          />
+          <Image
+            src="/images/brand-logo-dark.png"
+            alt="Ashenafi Sileshi"
+            width={624}
+            height={136}
+            unoptimized
+            className="h-7 sm:h-8 w-auto hidden dark:block object-contain"
             priority
           />
         </button>

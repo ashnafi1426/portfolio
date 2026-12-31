@@ -69,7 +69,7 @@ export function AdminShell({
       <div className="px-5 py-4 border-b border-zinc-800/60 flex items-center justify-between">
         <Link
           href="/admin"
-          className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 border border-white/15 shadow-sm"
+          className="inline-flex items-center py-1"
         >
           <Image
             src="/images/brand-logo.png"
