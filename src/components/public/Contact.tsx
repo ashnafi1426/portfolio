@@ -12,14 +12,15 @@ type ContactProps = {
     linkedinUrl: string | null;
     githubUrl: string | null;
   };
+  defaultProjectType?: string;
 };
 
-export function Contact({ profile }: ContactProps) {
+export function Contact({ profile, defaultProjectType = 'Web Applications' }: ContactProps) {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: 'Web Application',
+    projectType: defaultProjectType,
     budget: '',
     subject: '',
     message: '',
@@ -274,9 +275,16 @@ export function Contact({ profile }: ContactProps) {
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                     className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                   >
-                    <option value="Web Application">Web Application</option>
-                    <option value="Mobile Application">Mobile Application</option>
-                    <option value="Backend / API">Backend / API</option>
+                    <option value="Web Applications">Web Applications</option>
+                    <option value="Mobile Applications">Mobile Applications</option>
+                    <option value="Backend and APIs">Backend and APIs</option>
+                    <option value="Social Media Management">Social Media Management</option>
+                    <option value="Content Creation (Vertical Video)">
+                      Content Creation (Vertical Video)
+                    </option>
+                    <option value="Paid Advertising (Meta, TikTok, Google)">
+                      Paid Advertising (Meta, TikTok, Google)
+                    </option>
                     <option value="Full-Time / Contract Role">Full-Time / Contract Role</option>
                     <option value="Other">Other</option>
                   </select>

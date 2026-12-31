@@ -6,6 +6,7 @@ import { getPublicPortfolioData } from '@/lib/data';
 import { toServiceSlug } from '@/lib/slug';
 import { getServiceDetailContent } from '@/lib/service-details';
 import { Header } from '@/components/public/Header';
+import { Contact } from '@/components/public/Contact';
 import { Footer } from '@/components/public/Footer';
 
 export const dynamic = 'force-dynamic';
@@ -283,7 +284,7 @@ export default async function ServiceDetailPage({
 
         {/* Other Services */}
         {otherServices.length > 0 && (
-          <section className="py-14 lg:py-20 bg-white dark:bg-[#09090b]">
+          <section className="py-14 lg:py-20 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090b]">
             <div className="container-site max-w-5xl">
               <h2 className="font-display text-2xl font-bold text-zinc-950 dark:text-white mb-6">
                 Explore Other Services
@@ -310,6 +311,9 @@ export default async function ServiceDetailPage({
             </div>
           </section>
         )}
+
+        {/* Direct Inquiry Form pre-selected for this service */}
+        <Contact profile={resolvedProfile} defaultProjectType={service.title} />
       </main>
 
       <Footer
