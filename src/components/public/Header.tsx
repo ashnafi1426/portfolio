@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronDown, Phone, Menu, X, FileDown, Sun, Moon, Globe } from 'lucide-react';
+import { ChevronDown, ArrowUpRight, Menu, X, FileDown, Sun, Moon, Globe } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -101,33 +101,38 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
         <div className="hidden lg:flex items-center gap-6">
           <button
             onClick={() => scrollToSection('home')}
-            className={`text-sm font-medium transition-colors ${
+            className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
               activeSection === 'home'
-                ? 'text-accent font-semibold'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-accent border-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 border-transparent hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Home
           </button>
           <button
             onClick={() => scrollToSection('about')}
-            className={`text-sm font-medium transition-colors ${
+            className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
               activeSection === 'about'
-                ? 'text-accent font-semibold'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-accent border-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 border-transparent hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             About
           </button>
 
           {/* Services Dropdown */}
-          <div className="relative" ref={servicesRef}>
+          <div
+            className="relative"
+            ref={servicesRef}
+            onMouseEnter={() => setIsServicesOpen(true)}
+            onMouseLeave={() => setIsServicesOpen(false)}
+          >
             <button
               onClick={() => setIsServicesOpen(!isServicesOpen)}
-              className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 text-sm font-medium pb-1 border-b-2 transition-colors ${
                 activeSection === 'services'
-                  ? 'text-accent font-semibold'
-                  : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
+                  ? 'text-accent border-accent font-semibold'
+                  : 'text-zinc-700 dark:text-zinc-300 border-transparent hover:text-zinc-950 dark:hover:text-white'
               }`}
               aria-expanded={isServicesOpen}
             >
@@ -137,53 +142,55 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
               />
             </button>
             {isServicesOpen && (
-              <div className="absolute left-0 mt-2 w-60 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-2 z-50">
-                <button
-                  onClick={() => scrollToSection('services')}
-                  className="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-accent hover:bg-zinc-100 dark:hover:bg-white/5"
-                >
-                  All Services
-                </button>
-                {services.map((s) => (
+              <div className="absolute left-0 top-full pt-3 w-72 z-50">
+                <div className="bg-[#111113] border border-zinc-800 shadow-2xl py-2 rounded-b-xl">
                   <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => scrollToSection(`service-${s.id}`)}
-                    className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 truncate"
+                    onClick={() => scrollToSection('services')}
+                    className="w-full text-left px-5 py-2.5 text-sm font-semibold text-accent hover:bg-white/5 transition-colors"
                   >
-                    {s.title}
+                    All Services
                   </button>
-                ))}
+                  {services.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => scrollToSection(`service-${s.id}`)}
+                      className="w-full text-left px-5 py-2.5 text-sm text-zinc-200 hover:text-white hover:bg-white/5 transition-colors"
+                    >
+                      {s.title}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
           <button
             onClick={() => scrollToSection('projects')}
-            className={`text-sm font-medium transition-colors ${
+            className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
               activeSection === 'projects'
-                ? 'text-accent font-semibold'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-accent border-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 border-transparent hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Work
           </button>
           <button
             onClick={() => scrollToSection('skills')}
-            className={`text-sm font-medium transition-colors ${
+            className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
               activeSection === 'skills'
-                ? 'text-accent font-semibold'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-accent border-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 border-transparent hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Stack
           </button>
           <button
             onClick={() => scrollToSection('contact')}
-            className={`text-sm font-medium transition-colors ${
+            className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
               activeSection === 'contact'
-                ? 'text-accent font-semibold'
-                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
+                ? 'text-accent border-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 border-transparent hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Contact
@@ -195,10 +202,10 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
           {phone && (
             <a
               href={`tel:${phone.replace(/\s+/g, '')}`}
-              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
+              className="hidden xl:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent hover:bg-[#008a3f] text-white text-xs font-mono font-semibold shadow-sm transition-all"
             >
-              <Phone className="w-3.5 h-3.5 text-accent" />
               <span>{phone}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}
 
