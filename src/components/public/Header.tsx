@@ -81,15 +81,15 @@ export function Header({ cvUrl }: HeaderProps) {
       >
         <button
           onClick={() => scrollToSection('home')}
-          className="flex items-center gap-2.5 rounded-xl bg-white/95 px-3 py-1 shadow-sm hover:bg-white transition-colors focus:outline-none"
+          className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 border border-white/10 shadow-sm hover:bg-white transition-all focus:outline-none shrink-0"
           aria-label="Ashenafi Sileshi, home"
         >
           <Image
             src="/images/logo.png"
             alt="Ashenafi Sileshi"
-            width={136}
-            height={32}
-            className="h-7 w-auto object-contain"
+            width={624}
+            height={136}
+            className="h-6 sm:h-7 w-auto object-contain"
             priority
           />
         </button>

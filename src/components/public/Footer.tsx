@@ -27,16 +27,16 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
       <div className="container-site">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800/60">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1 shadow-sm">
+            <div className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 border border-white/10 shadow-sm">
               <Image
                 src="/images/logo.png"
                 alt="Ashenafi Sileshi"
-                width={136}
-                height={32}
-                className="h-7 w-auto object-contain"
+                width={624}
+                height={136}
+                className="h-6 sm:h-7 w-auto object-contain"
               />
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 mt-2 max-w-sm">{footerText}</p>
+            <p className="text-xs sm:text-sm text-slate-500 mt-2.5 max-w-sm">{footerText}</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm font-medium text-slate-400">

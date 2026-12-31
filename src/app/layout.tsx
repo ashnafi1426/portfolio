@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   description:
     'Full-stack web and mobile app developer building scalable web applications, APIs, and modern digital systems.',
   icons: {
-    icon: '/images/logo.png',
-    shortcut: '/images/logo.png',
-    apple: '/images/logo.png',
+    icon: '/images/icon.png',
+    shortcut: '/images/icon.png',
+    apple: '/images/icon.png',
   },
 };
 
