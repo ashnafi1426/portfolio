@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import {
@@ -7,7 +7,7 @@ import {
   deleteProjectAction,
   moveProjectOrderAction,
 } from '@/lib/actions';
-import { Plus, Search, ArrowUp, ArrowDown, Trash2, Edit3, Eye } from 'lucide-react';
+import { Plus, Search, ArrowUp, ArrowDown, Trash2, Edit3, Eye, Upload } from 'lucide-react';
 
 export type ProjectRecord = {
   id: string;
@@ -102,7 +102,46 @@ export function ProjectsManager({
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingShot, setUploadingShot] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+
+  const uploadImageFromDevice = async (
+    file: File,
+    target: 'cover' | 'screenshot'
+  ) => {
+    if (target === 'cover') setUploadingCover(true);
+    else setUploadingShot(true);
+    setFeedback(null);
+
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('altText', form.title ? `${form.title} image` : file.name);
+      const res = await fetch('/api/media', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({ type: 'err', text: data.error || 'Image upload failed.' });
+        return;
+      }
+      if (target === 'cover') {
+        setForm((prev) => ({ ...prev, coverImage: data.item.url }));
+      } else {
+        setForm((prev) => ({
+          ...prev,
+          screenshotsText: prev.screenshotsText.trim()
+            ? `${prev.screenshotsText.trim()}\n${data.item.url}`
+            : data.item.url,
+        }));
+      }
+      setFeedback({ type: 'ok', text: 'Image uploaded from device.' });
+    } catch {
+      setFeedback({ type: 'err', text: 'Image upload failed.' });
+    } finally {
+      if (target === 'cover') setUploadingCover(false);
+      else setUploadingShot(false);
+    }
+  };
 
   const filtered = projects.filter((p) => {
     const matchesSearch =
@@ -414,9 +453,26 @@ export function ProjectsManager({
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">
-                Screenshots (one URL per line)
-              </label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs font-mono text-zinc-400">
+                  Screenshots (one URL per line)
+                </label>
+                <label className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 hover:underline cursor-pointer">
+                  <Upload className="w-3 h-3" />
+                  <span>{uploadingShot ? 'Uploading...' : 'Upload from device'}</span>
+                  <input
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    className="hidden"
+                    disabled={uploadingShot}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) uploadImageFromDevice(f, 'screenshot');
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+              </div>
               <textarea
                 rows={3}
                 value={form.screenshotsText}
@@ -439,7 +495,26 @@ export function ProjectsManager({
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Cover Image URL *</label>
+              <div className="flex items-center justify-between mb-1">
+                <label className="block text-xs font-mono text-zinc-400">
+                  Cover Image URL *
+                </label>
+                <label className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 hover:underline cursor-pointer">
+                  <Upload className="w-3 h-3" />
+                  <span>{uploadingCover ? 'Uploading...' : 'Upload from device'}</span>
+                  <input
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    className="hidden"
+                    disabled={uploadingCover}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) uploadImageFromDevice(f, 'cover');
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+              </div>
               <input
                 required
                 value={form.coverImage}

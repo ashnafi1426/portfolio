@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ChevronDown, Phone, Menu, X, FileDown, Shield, Sun, Moon } from 'lucide-react';
+import { ChevronDown, Phone, Menu, X, FileDown, Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
 type HeaderProps = {
@@ -224,14 +223,6 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
             </a>
           )}
 
-          <Link
-            href="/admin"
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-800 hover:border-accent transition-colors"
-          >
-            <Shield className="w-3.5 h-3.5 text-accent" />
-            <span>Admin</span>
-          </Link>
-
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5"
@@ -261,20 +252,17 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
               {link.label}
             </button>
           ))}
-          <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-            {cvUrl && (
+          {cvUrl && (
+            <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
               <a
                 href={cvUrl}
                 download="Ashenafi_Sileshi_CV.jpg"
-                className="btn btn-ghost text-xs py-2 flex-1"
+                className="btn btn-primary text-xs py-2 flex-1"
               >
                 Download CV
               </a>
-            )}
-            <Link href="/admin" className="btn btn-primary text-xs py-2 flex-1">
-              Admin
-            </Link>
-          </div>
+            </div>
+          )}
         </div>
       )}
     </header>
