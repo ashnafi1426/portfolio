@@ -163,7 +163,7 @@ model Message {
 model Media {
   id        String   @id @default(cuid())
   filename  String
-  url       String   @unique
+  url       String
   mimeType  String
   sizeBytes Int
   altText   String

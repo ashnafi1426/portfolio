@@ -155,6 +155,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ item: created }, { status: 201 });
   } catch (err) {
+    console.error('Media upload error:', err);
     if (err instanceof Error && (err.message === 'UNAUTHORIZED' || err.message === 'FORBIDDEN')) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }

@@ -449,11 +449,13 @@ async function main() {
   ];
 
   for (const item of mediaItems) {
-    await prisma.media.upsert({
+    const existing = await prisma.media.findFirst({
       where: { url: item.url },
-      update: {},
-      create: item,
+      select: { id: true },
     });
+    if (!existing) {
+      await prisma.media.create({ data: item });
+    }
   }
 
   console.log('Database seeded successfully.');
