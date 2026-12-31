@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectType {
+  WEB
+  MOBILE
+}
+
+enum SkillCategory {
+  FRONTEND
+  MOBILE
+  BACKEND
+  DATABASE
+  TOOLS
+}
+
+enum MessageStatus {
+  UNREAD
+  READ
+  ARCHIVED
+}
+
+model User {
+  id                   String         @id @default(cuid())
+  email                String         @unique
+  name                 String
+  passwordHash         String
+  role                 String         @default("ADMIN")
+  twoFactorEnabled     Boolean        @default(false)
+  twoFactorSecret      String?
+  recoveryCodes        String[]       @default([])
+  failedLoginAttempts  Int            @default(0)
+  lockedUntil          DateTime?
+  passwordResetToken   String?
+  passwordResetExpires DateTime?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  sessions             AdminSession[]
+  activityLogs         ActivityLog[]
+}
+
+model AdminSession {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenId      String    @unique
+  userAgent    String?
+  ipAddress    String?
+  lastActiveAt DateTime  @default(now())
+  revokedAt    DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model Profile {
+  id                 String   @id @default("singleton")
+  name               String
+  role               String   @default("Full-Stack Web and Mobile App Developer")
+  heroSentence       String
+  headline           String
+  aboutText          String
+  photoUrl           String   @default("/images/Ashu.jpg")
+  location           String
+  timezone           String   @default("UTC+3")
+  availability       String   @default("Available for new projects")
+  publicEmail        String
+  phone              String?
+  githubUrl          String?
+  linkedinUrl        String?
+  telegramUrl        String?
+  cvUrl              String?  @default("/cv/pro.pdf")
+  yearsExperience    String   @default("3+")
+  systemsShipped     String   @default("10+")
+  clientSatisfaction String   @default("100%")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Project {
+  id          String         @id @default(cuid())
+  title       String
+  slug        String         @unique
+  subtitle    String?
+  type        ProjectType    @default(WEB)
+  category    String
+  statusLabel String         @default("Live Application")
+  summary     String
+  problem     String
+  myRole      String         @default("Lead Full-Stack Engineer")
+  solution    String
+  features    Json           @default("[]")
+  techStack   String[]       @default([])
+  coverImage  String
+  screenshots ProjectImage[]
+  result      String
+  demoUrl     String?
+  sourceUrl   String?
+  featured    Boolean        @default(false)
+  published   Boolean        @default(true)
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model ProjectImage {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String   @default("")
+  caption   String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id               String   @id @default(cuid())
+  title            String
+  shortDescription String
+  clientGets       String[] @default([])
+  tools            String[] @default([])
+  icon             String   @default("layers")
+  sortOrder        Int      @default(0)
+  visible          Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Skill {
+  id        String        @id @default(cuid())
+  name      String        @unique
+  category  SkillCategory
+  badge     String?
+  icon      String?
+  sortOrder Int           @default(0)
+  visible   Boolean       @default(true)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model Message {
+  id          String        @id @default(cuid())
+  name        String
+  email       String
+  projectType String?
+  budget      String?
+  subject     String?
+  message     String
+  status      MessageStatus @default(UNREAD)
+  emailSent   Boolean       @default(false)
+  emailError  String?
+  repliedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  url       String   @unique
+  mimeType  String
+  sizeBytes Int
+  altText   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id              String   @id @default("singleton")
+  siteTitle       String   @default("Ashenafi Sileshi | Full-Stack Web and Mobile App Developer")
+  metaDescription String   @default("Full-stack web and mobile app developer building scalable web applications, APIs, and modern digital systems.")
+  keywords        String   @default("Ashenafi Sileshi, Full-Stack Developer, Web Developer, Mobile App Developer, Next.js, TypeScript, PostgreSQL")
+  shareImage      String   @default("/images/Ashu.jpg")
+  footerText      String   @default("Engineering full-stack web platforms, scalable APIs, and clean digital experiences.")
+  showHero        Boolean  @default(true)
+  showTechStrip   Boolean  @default(true)
+  showAbout       Boolean  @default(true)
+  showProjects    Boolean  @default(true)
+  showSkills      Boolean  @default(true)
+  showProcess     Boolean  @default(true)
+  showResume      Boolean  @default(true)
+  showServices    Boolean  @default(true)
+  showContact     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+}
