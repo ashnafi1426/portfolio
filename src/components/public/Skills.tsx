@@ -61,7 +61,7 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
   return (
     <section
       id="skills"
-      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
+      className="py-16 lg:py-24 border-b border-zinc-200 bg-white text-zinc-900 relative"
     >
       <div className="container-site">
         <motion.div
@@ -69,14 +69,16 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-14"
+          className="mb-12"
         >
           <span className="section-label">
-            <b className="text-white">03</b> &middot; Stack
+            <b className="text-zinc-900">06</b> &middot; Stack
           </span>
-          <h2 className="section-title max-w-2xl">Modern tools for resilient applications.</h2>
-          <p className="section-intro">
-            A focused toolkit centered around TypeScript, Next.js, Node.js, Laravel, and
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15] max-w-2xl">
+            Modern tools for resilient applications.
+          </h2>
+          <p className="text-base sm:text-lg text-zinc-600 mt-4 max-w-2xl leading-relaxed">
+            A focused toolkit centered around TypeScript, Next.js, Flutter, Node.js, Laravel, and
             relational data architecture.
           </p>
         </motion.div>
@@ -89,16 +91,16 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: catIndex * 0.08 }}
-              className="bg-[#111113] rounded-2xl p-6 sm:p-8 border border-zinc-800 shadow-sm hover:border-zinc-700 transition-all duration-300"
+              className="bg-zinc-50 rounded-2xl p-6 sm:p-8 border border-zinc-200 shadow-sm hover:border-accent transition-all duration-300"
             >
               <div className="flex items-center gap-3.5 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] text-accent border border-zinc-800 flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-[#00a24b]/10 text-accent border border-[#00a24b]/25 flex items-center justify-center text-lg">
                   <i className={`bi ${category.icon}`}></i>
                 </div>
-                <h3 className="font-display text-xl font-bold text-white">{category.title}</h3>
+                <h3 className="font-display text-xl font-bold text-zinc-950">{category.title}</h3>
               </div>
 
-              <p className="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-600 mb-6 leading-relaxed">
                 {category.description}
               </p>
 
@@ -106,13 +108,13 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
                 {category.items.map((skill) => (
                   <div
                     key={skill.id}
-                    className="p-2.5 rounded-xl bg-[#0d0d10]/60 border border-zinc-800/80 flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-xl bg-white border border-zinc-200 flex items-center justify-between gap-2"
                   >
-                    <span className="text-xs sm:text-sm font-medium text-zinc-200 truncate">
+                    <span className="text-xs sm:text-sm font-medium text-zinc-900 truncate">
                       {skill.name}
                     </span>
                     {skill.badge && (
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#1c1c21] text-zinc-400 border border-zinc-800 shrink-0">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 border border-zinc-200 shrink-0">
                         {skill.badge}
                       </span>
                     )}
