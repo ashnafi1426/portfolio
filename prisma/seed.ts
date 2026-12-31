@@ -126,6 +126,56 @@ async function main() {
       sortOrder: 1,
     },
     {
+      title: 'Kera Spare Tracker',
+      slug: 'kera-spare-tracker',
+      subtitle: 'Offline-First Multi-Tenant SaaS Mobile Application',
+      type: ProjectType.MOBILE,
+      category: 'Mobile · SaaS',
+      statusLabel: 'Mobile Application',
+      coverImage: '/images/kera-spare-tracker.jpg',
+      summary:
+        'Offline-first, multi-tenant (SaaS) mobile application designed specifically for spare parts business owners in Kera, Addis Ababa, Ethiopia.',
+      problem:
+        'Spare parts business owners in Kera need reliable inventory, stock movement tracking, and POS sales even when internet connectivity is unavailable or on low-end Android smartphones.',
+      myRole: 'Lead Mobile & Backend Engineer',
+      solution:
+        'Built an offline-first Flutter mobile app with Drift (SQLite) local persistence, append-only stock_movements ledger, automatic background sync, Amharic-first localization, and Supabase PostgreSQL with Row Level Security (RLS).',
+      features: [
+        {
+          title: '1. Offline-First Resilience',
+          description:
+            'All inventory, movements, and sales operate completely offline with automatic background sync when connectivity is restored.',
+        },
+        {
+          title: '2. Amharic-First Localization',
+          description:
+            'Localized in Amharic by default with optional English switching in settings.',
+        },
+        {
+          title: '3. Multi-Tenant Isolation',
+          description:
+            "Private inventory management where each owner's data is isolated and protected with Supabase Row Level Security (RLS).",
+        },
+        {
+          title: '4. Ledger-Based Inventory',
+          description:
+            'Stock quantity is tracked via append-only stock_movements to eliminate race conditions across offline edits.',
+        },
+        {
+          title: '5. Point-of-Sale (POS) & Mobile-First UX',
+          description:
+            'Instant pricing, automatic profit computation, sale-time pricing snapshots, and high-contrast Material 3 design with 48+ dp touch targets.',
+        },
+      ],
+      techStack: ['Flutter', 'Dart', 'Riverpod', 'Drift (SQLite)', 'Supabase', 'PostgreSQL'],
+      demoUrl: null,
+      sourceUrl: 'https://github.com/ashnafi1426/Kera-Spare-Tracker-App',
+      result: 'Offline-first POS, append-only stock ledger & Amharic-first Material 3 UX',
+      featured: true,
+      published: true,
+      sortOrder: 2,
+    },
+    {
       title: 'Garage Management SaaS',
       slug: 'garage-management-saas',
       subtitle: 'Enterprise Auto Services & Workflow Platform',
@@ -389,6 +439,7 @@ async function main() {
   const mediaItems = [
     { filename: 'Ashu.jpg', url: '/images/Ashu.jpg', mimeType: 'image/jpeg', sizeBytes: 120000, altText: 'Ashenafi Sileshi portrait' },
     { filename: 'executive-hotel.png', url: '/images/executive-hotel.png', mimeType: 'image/png', sizeBytes: 240000, altText: 'Executive Hotel SaaS screenshot' },
+    { filename: 'kera-spare-tracker.jpg', url: '/images/kera-spare-tracker.jpg', mimeType: 'image/jpeg', sizeBytes: 185000, altText: 'Kera Spare Tracker mobile app screenshot' },
     { filename: 'graeteee.png', url: '/images/graeteee.png', mimeType: 'image/png', sizeBytes: 210000, altText: 'Garage Management SaaS screenshot' },
     { filename: 'evangadi.jpg', url: '/images/evangadi.jpg', mimeType: 'image/jpeg', sizeBytes: 180000, altText: 'Evangadi Community Forum screenshot' },
     { filename: 'ecomerce.png', url: '/images/ecomerce.png', mimeType: 'image/png', sizeBytes: 195000, altText: 'E-Commerce Engine screenshot' },
