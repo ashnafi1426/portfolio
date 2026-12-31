@@ -56,9 +56,15 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
     setIsServicesOpen(false);
     const element = document.getElementById(sectionId);
     if (element) {
-      const yOffset = -68;
+      const yOffset = -80;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
+      if (sectionId.startsWith('service-')) {
+        element.classList.add('ring-2', 'ring-[#00a24b]');
+        setTimeout(() => element.classList.remove('ring-2', 'ring-[#00a24b]'), 1600);
+      }
+    } else {
+      window.location.href = `/#${sectionId}`;
     }
   };
 
@@ -140,7 +146,8 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
                 {services.map((s) => (
                   <button
                     key={s.id}
-                    onClick={() => scrollToSection('services')}
+                    type="button"
+                    onClick={() => scrollToSection(`service-${s.id}`)}
                     className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 truncate"
                   >
                     {s.title}

@@ -43,11 +43,12 @@ export function Services({ services }: { services: ServiceItem[] }) {
           {services.map((service, idx) => (
             <motion.div
               key={service.id}
+              id={`service-${service.id}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="bg-white dark:bg-[#111113] rounded-2xl p-7 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-accent hover:shadow-md transition-all flex flex-col justify-between"
+              className="scroll-mt-24 bg-white dark:bg-[#111113] rounded-2xl p-7 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-accent hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#00a24b]/10 text-accent border border-[#00a24b]/25 flex items-center justify-center text-lg mb-4">
