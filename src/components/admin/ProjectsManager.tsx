@@ -228,17 +228,33 @@ export function ProjectsManager({
             Create, edit, preview, reorder, and publish portfolio projects.
           </p>
         </div>
-        <button
-          onClick={() => {
-            setForm(EMPTY_FORM);
-            setEditingId('NEW');
-            setFeedback(null);
-          }}
-          className="btn btn-primary text-xs"
-        >
-          <Plus className="w-4 h-4" />
-          <span>New Project</span>
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={async () => {
+              const res = await fetch('/api/admin/seed', { method: 'POST' });
+              if (res.ok) {
+                window.location.reload();
+              } else {
+                setFeedback({ type: 'err', text: 'Failed to sync Kera Spare Tracker.' });
+              }
+            }}
+            className="btn btn-ghost text-xs"
+          >
+            Sync Mobile App
+          </button>
+          <button
+            onClick={() => {
+              setForm(EMPTY_FORM);
+              setEditingId('NEW');
+              setFeedback(null);
+            }}
+            className="btn btn-primary text-xs"
+          >
+            <Plus className="w-4 h-4" />
+            <span>New Project</span>
+          </button>
+        </div>
       </div>
 
       {feedback && (
