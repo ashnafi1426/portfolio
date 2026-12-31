@@ -7,6 +7,7 @@ const safeUrl = z
     (val) => {
       if (!val) return true;
       if (val.startsWith('/')) return true;
+      if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(val)) return true;
       try {
         const u = new URL(val);
         return u.protocol === 'http:' || u.protocol === 'https:';
@@ -14,7 +15,7 @@ const safeUrl = z
         return false;
       }
     },
-    { message: 'Must be a valid http(s) URL or relative path starting with /' }
+    { message: 'Must be a valid http(s) URL, relative path starting with /, or uploaded image' }
   );
 
 export const loginSchema = z.object({

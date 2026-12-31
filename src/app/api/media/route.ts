@@ -126,6 +126,8 @@ export async function POST(request: NextRequest) {
         contentType: detectedMime,
       });
       url = blob.url;
+    } else if (process.env.VERCEL) {
+      url = `data:${detectedMime};base64,${buffer.toString('base64')}`;
     } else {
       const uploadDir = path.join(process.cwd(), 'public', 'uploads');
       await mkdir(uploadDir, { recursive: true });
