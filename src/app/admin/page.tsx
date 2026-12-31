@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { getAdminDashboardData } from '@/lib/data';
 import { Plus, Upload, Mail, FileEdit } from 'lucide-react';
 
@@ -19,7 +19,7 @@ export default async function AdminDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold">Overview</h2>
-          <p className="text-sm text-slate-400">Real-time status of your portfolio content.</p>
+          <p className="text-sm text-zinc-400">Real-time status of your portfolio content.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/admin/projects?new=1" className="btn btn-primary text-xs">
@@ -38,9 +38,9 @@ export default async function AdminDashboardPage() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="rounded-2xl border border-slate-800 bg-[#0e1538] p-5 hover:border-slate-700 transition-colors"
+            className="rounded-2xl border border-zinc-800 bg-[#111113] p-5 hover:border-zinc-700 transition-colors"
           >
-            <div className="font-mono text-xs uppercase tracking-wider text-slate-400">
+            <div className="font-mono text-xs uppercase tracking-wider text-zinc-400">
               {stat.label}
             </div>
             <div className="font-display text-3xl font-bold text-white mt-2">{stat.value}</div>
@@ -49,7 +49,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6">
+        <section className="rounded-2xl border border-zinc-800 bg-[#111113] p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-display text-lg font-semibold flex items-center gap-2 text-white">
               <Mail className="w-4 h-4 text-accent" />
@@ -60,9 +60,9 @@ export default async function AdminDashboardPage() {
             </Link>
           </div>
           {latestMessages.length === 0 ? (
-            <p className="text-sm text-slate-400">No messages received yet.</p>
+            <p className="text-sm text-zinc-400">No messages received yet.</p>
           ) : (
-            <div className="divide-y divide-slate-800/80">
+            <div className="divide-y divide-zinc-800/80">
               {latestMessages.map((msg) => (
                 <Link
                   key={msg.id}
@@ -74,21 +74,21 @@ export default async function AdminDashboardPage() {
                     <span
                       className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                         msg.status === 'UNREAD'
-                          ? 'bg-cyan-500/20 text-cyan-300'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-emerald-600/20 text-emerald-300'
+                          : 'bg-zinc-800 text-zinc-400'
                       }`}
                     >
                       {msg.status}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 truncate mt-1">{msg.message}</p>
+                  <p className="text-xs text-zinc-400 truncate mt-1">{msg.message}</p>
                 </Link>
               ))}
             </div>
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6">
+        <section className="rounded-2xl border border-zinc-800 bg-[#111113] p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-display text-lg font-semibold flex items-center gap-2 text-white">
               <FileEdit className="w-4 h-4 text-accent" />
@@ -96,9 +96,9 @@ export default async function AdminDashboardPage() {
             </h3>
           </div>
           {recentlyEdited.length === 0 ? (
-            <p className="text-sm text-slate-400">No recent edits.</p>
+            <p className="text-sm text-zinc-400">No recent edits.</p>
           ) : (
-            <div className="divide-y divide-slate-800/80">
+            <div className="divide-y divide-zinc-800/80">
               {recentlyEdited.map((item) => (
                 <Link
                   key={`${item.kind}-${item.id}`}
@@ -107,9 +107,9 @@ export default async function AdminDashboardPage() {
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-white truncate">{item.title}</div>
-                    <div className="text-xs font-mono text-slate-500">{item.kind}</div>
+                    <div className="text-xs font-mono text-zinc-500">{item.kind}</div>
                   </div>
-                  <span className="text-xs font-mono text-slate-400 shrink-0">{item.status}</span>
+                  <span className="text-xs font-mono text-zinc-400 shrink-0">{item.status}</span>
                 </Link>
               ))}
             </div>

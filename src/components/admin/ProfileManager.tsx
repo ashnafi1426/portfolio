@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { updateProfileAction } from '@/lib/actions';
@@ -56,7 +56,7 @@ export function ProfileManager({ initialProfile }: { initialProfile: ProfileData
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold">Profile, Hero &amp; About</h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Edit your public identity, hero copy, About section, social links, and CV file.
           </p>
         </div>
@@ -83,13 +83,13 @@ export function ProfileManager({ initialProfile }: { initialProfile: ProfileData
       )}
 
       {preview && (
-        <div className="rounded-2xl border border-cyan-500/30 bg-[#0a0f28] p-6 space-y-2">
-          <div className="text-xs font-mono text-cyan-400">
+        <div className="rounded-2xl border border-emerald-600/30 bg-[#0d0d10] p-6 space-y-2">
+          <div className="text-xs font-mono text-emerald-400">
             {form.availability} &middot; {form.role}
           </div>
           <div className="text-2xl font-bold text-white">{form.headline}</div>
-          <p className="text-sm text-slate-300">{form.heroSentence}</p>
-          <div className="text-xs text-slate-400 pt-2">
+          <p className="text-sm text-zinc-300">{form.heroSentence}</p>
+          <div className="text-xs text-zinc-400 pt-2">
             {form.name} &middot; {form.location} &middot; {form.publicEmail}
           </div>
         </div>
@@ -97,135 +97,135 @@ export function ProfileManager({ initialProfile }: { initialProfile: ProfileData
 
       <form
         onSubmit={handleSave}
-        className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4"
+        className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Full Name *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Full Name *</label>
             <input
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Role *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Role *</label>
             <input
               required
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-slate-400 mb-1">Hero Headline *</label>
+          <label className="block text-xs font-mono text-zinc-400 mb-1">Hero Headline *</label>
           <input
             required
             value={form.headline}
             onChange={(e) => setForm({ ...form, headline: e.target.value })}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-slate-400 mb-1">Hero Sentence *</label>
+          <label className="block text-xs font-mono text-zinc-400 mb-1">Hero Sentence *</label>
           <textarea
             required
             rows={2}
             value={form.heroSentence}
             onChange={(e) => setForm({ ...form, heroSentence: e.target.value })}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-slate-400 mb-1">About Text *</label>
+          <label className="block text-xs font-mono text-zinc-400 mb-1">About Text *</label>
           <textarea
             required
             rows={6}
             value={form.aboutText}
             onChange={(e) => setForm({ ...form, aboutText: e.target.value })}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Location *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Location *</label>
             <input
               required
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Public Email *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Public Email *</label>
             <input
               required
               type="email"
               value={form.publicEmail}
               onChange={(e) => setForm({ ...form, publicEmail: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Availability *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Availability *</label>
             <input
               required
               value={form.availability}
               onChange={(e) => setForm({ ...form, availability: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Photo URL *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Photo URL *</label>
             <input
               required
               value={form.photoUrl}
               onChange={(e) => setForm({ ...form, photoUrl: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">CV File URL</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">CV File URL</label>
             <input
               value={form.cvUrl}
               onChange={(e) => setForm({ ...form, cvUrl: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">GitHub URL</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">GitHub URL</label>
             <input
               value={form.githubUrl}
               onChange={(e) => setForm({ ...form, githubUrl: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">LinkedIn URL</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">LinkedIn URL</label>
             <input
               value={form.linkedinUrl}
               onChange={(e) => setForm({ ...form, linkedinUrl: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Telegram URL</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Telegram URL</label>
             <input
               value={form.telegramUrl}
               onChange={(e) => setForm({ ...form, telegramUrl: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
         </div>

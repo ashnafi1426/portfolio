@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { Suspense, useState } from 'react';
 import { signIn } from 'next-auth/react';
@@ -90,7 +90,7 @@ function LoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-canvas px-4 py-12">
-      <div className="w-full max-w-md bg-[#0e1538] border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <div className="w-full max-w-md bg-[#111113] border border-zinc-800 rounded-2xl p-8 shadow-2xl">
         <div className="mb-6">
           <Link href="/" className="font-mono text-xs text-accent hover:underline">
             &larr; Back to Portfolio
@@ -102,7 +102,7 @@ function LoginForm() {
                 ? 'Reset Admin Password'
                 : 'Choose New Password'}
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-zinc-400 mt-1">
             Private administrator portal. Public registration is disabled.
           </p>
         </div>
@@ -121,7 +121,7 @@ function LoginForm() {
         {mode === 'login' && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-xs font-mono text-slate-400 mb-1.5">
+              <label htmlFor="email" className="block text-xs font-mono text-zinc-400 mb-1.5">
                 Admin Email
               </label>
               <input
@@ -131,12 +131,12 @@ function LoginForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-xs font-mono text-slate-400 mb-1.5">
+              <label htmlFor="password" className="block text-xs font-mono text-zinc-400 mb-1.5">
                 Password
               </label>
               <input
@@ -146,13 +146,13 @@ function LoginForm() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
 
             {needs2FA && (
               <div>
-                <label htmlFor="totpCode" className="block text-xs font-mono text-slate-400 mb-1.5">
+                <label htmlFor="totpCode" className="block text-xs font-mono text-zinc-400 mb-1.5">
                   2FA / Recovery Code
                 </label>
                 <input
@@ -162,7 +162,7 @@ function LoginForm() {
                   value={totpCode}
                   onChange={(e) => setTotpCode(e.target.value)}
                   placeholder="123456"
-                  className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
             )}
@@ -183,7 +183,7 @@ function LoginForm() {
                   setError('');
                   setInfo('');
                 }}
-                className="text-xs text-slate-400 hover:text-white"
+                className="text-xs text-zinc-400 hover:text-white"
               >
                 Forgot password?
               </button>
@@ -194,7 +194,7 @@ function LoginForm() {
         {mode === 'forgot' && (
           <form onSubmit={handleForgot} className="space-y-4">
             <div>
-              <label htmlFor="reset-email" className="block text-xs font-mono text-slate-400 mb-1.5">
+              <label htmlFor="reset-email" className="block text-xs font-mono text-zinc-400 mb-1.5">
                 Admin Email
               </label>
               <input
@@ -203,7 +203,7 @@ function LoginForm() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
             <button
@@ -216,7 +216,7 @@ function LoginForm() {
             <button
               type="button"
               onClick={() => setMode('login')}
-              className="text-xs text-slate-400 hover:text-white block mx-auto"
+              className="text-xs text-zinc-400 hover:text-white block mx-auto"
             >
               Back to Sign In
             </button>
@@ -226,7 +226,7 @@ function LoginForm() {
         {mode === 'reset' && (
           <form onSubmit={handleConfirmReset} className="space-y-4">
             <div>
-              <label htmlFor="new-pw" className="block text-xs font-mono text-slate-400 mb-1.5">
+              <label htmlFor="new-pw" className="block text-xs font-mono text-zinc-400 mb-1.5">
                 New Password (min 10 chars, upper/lower/number/symbol)
               </label>
               <input
@@ -235,7 +235,7 @@ function LoginForm() {
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
               />
             </div>
             <button

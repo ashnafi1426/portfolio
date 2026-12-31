@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { Upload, Copy, Trash2, Search, AlertTriangle } from 'lucide-react';
@@ -82,7 +82,7 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-bold">Media Library</h2>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-zinc-400">
           Upload JPG, PNG, WebP, or PDF files (max 4 MB). Alt text is required for images.
         </p>
       </div>
@@ -101,10 +101,10 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
 
       <form
         onSubmit={handleUpload}
-        className="rounded-2xl border border-slate-800 bg-[#0e1538] p-5 flex flex-wrap items-end gap-4"
+        className="rounded-2xl border border-zinc-800 bg-[#111113] p-5 flex flex-wrap items-end gap-4"
       >
         <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs font-mono text-slate-400 mb-1">
+          <label className="block text-xs font-mono text-zinc-400 mb-1">
             File (JPG, PNG, WebP, PDF &le; 4 MB) *
           </label>
           <input
@@ -112,18 +112,18 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
             required
             accept=".jpg,.jpeg,.png,.webp,.pdf"
             onChange={(e) => setFile(e.target.files?.[0] || null)}
-            className="w-full text-xs text-slate-300"
+            className="w-full text-xs text-zinc-300"
           />
         </div>
         <div className="flex-1 min-w-[200px]">
-          <label className="block text-xs font-mono text-slate-400 mb-1">
+          <label className="block text-xs font-mono text-zinc-400 mb-1">
             Alt Text (required for images)
           </label>
           <input
             value={altText}
             onChange={(e) => setAltText(e.target.value)}
             placeholder="Describe the image"
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
         <button type="submit" disabled={uploading} className="btn btn-primary text-xs">
@@ -133,12 +133,12 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
       </form>
 
       <div className="relative max-w-sm">
-        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search media..."
-          className="w-full rounded-xl bg-[#0e1538] border border-slate-800 pl-9 pr-3 py-2 text-sm text-white"
+          className="w-full rounded-xl bg-[#111113] border border-zinc-800 pl-9 pr-3 py-2 text-sm text-white"
         />
       </div>
 
@@ -146,14 +146,14 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
         {filtered.map((m) => (
           <div
             key={m.id}
-            className="rounded-2xl border border-slate-800 bg-[#0e1538] overflow-hidden flex flex-col justify-between"
+            className="rounded-2xl border border-zinc-800 bg-[#111113] overflow-hidden flex flex-col justify-between"
           >
-            <div className="aspect-video bg-[#0a0f28] flex items-center justify-center overflow-hidden relative">
+            <div className="aspect-video bg-[#0d0d10] flex items-center justify-center overflow-hidden relative">
               {m.mimeType.startsWith('image/') ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={m.url} alt={m.altText} className="w-full h-full object-cover" />
               ) : (
-                <span className="font-mono text-xs text-slate-400">PDF Document</span>
+                <span className="font-mono text-xs text-zinc-400">PDF Document</span>
               )}
               {m.inUse && (
                 <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-mono flex items-center gap-1">
@@ -164,11 +164,11 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
 
             <div className="p-4 space-y-2">
               <div className="text-sm font-medium text-white truncate">{m.filename}</div>
-              <div className="text-xs text-slate-400 truncate">{m.altText}</div>
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+              <div className="text-xs text-zinc-400 truncate">{m.altText}</div>
+              <div className="flex items-center justify-between pt-2 border-t border-zinc-800">
                 <button
                   onClick={() => copyLink(m)}
-                  className="text-xs font-mono text-cyan-400 flex items-center gap-1 hover:underline"
+                  className="text-xs font-mono text-emerald-400 flex items-center gap-1 hover:underline"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copiedId === m.id ? 'Copied!' : 'Copy link'}</span>

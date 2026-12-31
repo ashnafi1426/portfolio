@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import {
@@ -61,7 +61,7 @@ const EMPTY_FORM: FormState = {
   slug: '',
   subtitle: '',
   type: 'WEB',
-  category: 'Fullstack · SaaS',
+  category: 'Fullstack Â· SaaS',
   statusLabel: 'Live Application',
   summary: '',
   problem: '',
@@ -224,7 +224,7 @@ export function ProjectsManager({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold">Projects</h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Create, edit, preview, reorder, and publish portfolio projects.
           </p>
         </div>
@@ -256,7 +256,7 @@ export function ProjectsManager({
       {editingId && (
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4"
+          className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4"
         >
           <div className="flex items-center justify-between">
             <h3 className="font-display text-lg font-semibold text-white">
@@ -274,7 +274,7 @@ export function ProjectsManager({
               <button
                 type="button"
                 onClick={() => setEditingId(null)}
-                className="text-xs text-slate-400 hover:text-white px-2"
+                className="text-xs text-zinc-400 hover:text-white px-2"
               >
                 Cancel
               </button>
@@ -282,19 +282,19 @@ export function ProjectsManager({
           </div>
 
           {previewOpen && (
-            <div className="rounded-xl border border-cyan-500/30 bg-[#0a0f28] p-4 space-y-2">
-              <div className="text-xs font-mono text-cyan-400">
+            <div className="rounded-xl border border-emerald-600/30 bg-[#0d0d10] p-4 space-y-2">
+              <div className="text-xs font-mono text-emerald-400">
                 PREVIEW &middot; {form.type} &middot; {form.published ? 'Published' : 'Draft'}
               </div>
               <div className="text-lg font-bold text-white">{form.title || 'Untitled Project'}</div>
-              <div className="text-sm text-slate-300">{form.summary}</div>
+              <div className="text-sm text-zinc-300">{form.summary}</div>
               <div className="text-xs text-emerald-400">{form.result}</div>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Title *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Title *</label>
               <input
                 required
                 value={form.title}
@@ -305,164 +305,164 @@ export function ProjectsManager({
                     slug: editingId === 'NEW' ? toSlug(e.target.value) : form.slug,
                   })
                 }
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Slug *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Slug *</label>
               <input
                 required
                 value={form.slug}
                 onChange={(e) => setForm({ ...form, slug: toSlug(e.target.value) })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Type *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Type *</label>
               <select
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value as 'WEB' | 'MOBILE' })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               >
                 <option value="WEB">Web</option>
                 <option value="MOBILE">Mobile</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Category *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Category *</label>
               <input
                 required
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">My Role *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">My Role *</label>
               <input
                 required
                 value={form.myRole}
                 onChange={(e) => setForm({ ...form, myRole: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Summary *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Summary *</label>
             <textarea
               required
               rows={2}
               value={form.summary}
               onChange={(e) => setForm({ ...form, summary: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Problem *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Problem *</label>
               <textarea
                 required
                 rows={3}
                 value={form.problem}
                 onChange={(e) => setForm({ ...form, problem: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Solution *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Solution *</label>
               <textarea
                 required
                 rows={3}
                 value={form.solution}
                 onChange={(e) => setForm({ ...form, solution: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">
+              <label className="block text-xs font-mono text-zinc-400 mb-1">
                 Features (one per line: Title | Description)
               </label>
               <textarea
                 rows={3}
                 value={form.featuresText}
                 onChange={(e) => setForm({ ...form, featuresText: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">
+              <label className="block text-xs font-mono text-zinc-400 mb-1">
                 Screenshots (one URL per line)
               </label>
               <textarea
                 rows={3}
                 value={form.screenshotsText}
                 onChange={(e) => setForm({ ...form, screenshotsText: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">
+              <label className="block text-xs font-mono text-zinc-400 mb-1">
                 Tech Stack (comma separated)
               </label>
               <input
                 value={form.techStackText}
                 onChange={(e) => setForm({ ...form, techStackText: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
                 placeholder="Next.js, TypeScript, PostgreSQL"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Cover Image URL *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Cover Image URL *</label>
               <input
                 required
                 value={form.coverImage}
                 onChange={(e) => setForm({ ...form, coverImage: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Result / Outcome *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Result / Outcome *</label>
               <input
                 required
                 value={form.result}
                 onChange={(e) => setForm({ ...form, result: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Demo Link</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Demo Link</label>
               <input
                 value={form.demoUrl}
                 onChange={(e) => setForm({ ...form, demoUrl: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Source Link</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Source Link</label>
               <input
                 value={form.sourceUrl}
                 onChange={(e) => setForm({ ...form, sourceUrl: e.target.value })}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 pt-2">
-            <label className="flex items-center gap-2 text-sm text-slate-300">
+            <label className="flex items-center gap-2 text-sm text-zinc-300">
               <input
                 type="checkbox"
                 checked={form.featured}
@@ -470,7 +470,7 @@ export function ProjectsManager({
               />
               <span>Featured</span>
             </label>
-            <label className="flex items-center gap-2 text-sm text-slate-300">
+            <label className="flex items-center gap-2 text-sm text-zinc-300">
               <input
                 type="checkbox"
                 checked={form.published}
@@ -479,12 +479,12 @@ export function ProjectsManager({
               <span>Published</span>
             </label>
             <div className="flex items-center gap-2">
-              <label className="text-xs font-mono text-slate-400">Order</label>
+              <label className="text-xs font-mono text-zinc-400">Order</label>
               <input
                 type="number"
                 value={form.sortOrder}
                 onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
-                className="w-20 rounded-lg bg-[#0a0f28] border border-slate-800 px-2 py-1 text-sm text-white"
+                className="w-20 rounded-lg bg-[#0d0d10] border border-zinc-800 px-2 py-1 text-sm text-white"
               />
             </div>
           </div>
@@ -500,18 +500,18 @@ export function ProjectsManager({
       {/* Search & Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects..."
-            className="w-full rounded-xl bg-[#0e1538] border border-slate-800 pl-9 pr-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#111113] border border-zinc-800 pl-9 pr-3 py-2 text-sm text-white"
           />
         </div>
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as 'ALL' | 'WEB' | 'MOBILE')}
-          className="rounded-xl bg-[#0e1538] border border-slate-800 px-3 py-2 text-sm text-white"
+          className="rounded-xl bg-[#111113] border border-zinc-800 px-3 py-2 text-sm text-white"
         >
           <option value="ALL">All Types</option>
           <option value="WEB">Web</option>
@@ -520,7 +520,7 @@ export function ProjectsManager({
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as 'ALL' | 'PUBLISHED' | 'DRAFT')}
-          className="rounded-xl bg-[#0e1538] border border-slate-800 px-3 py-2 text-sm text-white"
+          className="rounded-xl bg-[#111113] border border-zinc-800 px-3 py-2 text-sm text-white"
         >
           <option value="ALL">All Status</option>
           <option value="PUBLISHED">Published</option>
@@ -529,16 +529,16 @@ export function ProjectsManager({
       </div>
 
       {/* List */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0e1538] divide-y divide-slate-800/80">
+      <div className="rounded-2xl border border-zinc-800 bg-[#111113] divide-y divide-zinc-800/80">
         {filtered.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-400">No projects match your filter.</div>
+          <div className="p-8 text-center text-sm text-zinc-400">No projects match your filter.</div>
         ) : (
           filtered.map((p) => (
             <div key={p.id} className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-white">{p.title}</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">
                     {p.type}
                   </span>
                   <span
@@ -551,34 +551,34 @@ export function ProjectsManager({
                     {p.published ? 'Published' : 'Draft'}
                   </span>
                 </div>
-                <div className="text-xs font-mono text-slate-500 mt-1">/{p.slug}</div>
+                <div className="text-xs font-mono text-zinc-500 mt-1">/{p.slug}</div>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleReorder(p.id, 'up')}
-                  className="p-2 rounded-lg border border-slate-800 hover:bg-white/5 text-slate-300"
+                  className="p-2 rounded-lg border border-zinc-800 hover:bg-white/5 text-zinc-300"
                   title="Move up"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleReorder(p.id, 'down')}
-                  className="p-2 rounded-lg border border-slate-800 hover:bg-white/5 text-slate-300"
+                  className="p-2 rounded-lg border border-zinc-800 hover:bg-white/5 text-zinc-300"
                   title="Move down"
                 >
                   <ArrowDown className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => openEdit(p)}
-                  className="p-2 rounded-lg border border-slate-800 hover:bg-white/5 text-cyan-400"
+                  className="p-2 rounded-lg border border-zinc-800 hover:bg-white/5 text-emerald-400"
                   title="Edit"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => handleDelete(p)}
-                  className="p-2 rounded-lg border border-slate-800 hover:bg-red-500/10 text-red-400"
+                  className="p-2 rounded-lg border border-zinc-800 hover:bg-red-500/10 text-red-400"
                   title="Delete"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import {
@@ -105,7 +105,7 @@ export function SkillsManager({ initialSkills }: { initialSkills: SkillRecord[] 
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold">Skills</h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Manage skills grouped across Frontend, Mobile, Backend, Database, and Tools.
           </p>
         </div>
@@ -130,24 +130,24 @@ export function SkillsManager({ initialSkills }: { initialSkills: SkillRecord[] 
       {editingId && (
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4"
+          className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Name *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Name *</label>
               <input
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Category *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Category *</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as SkillCategory)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c.key} value={c.key}>
@@ -157,26 +157,26 @@ export function SkillsManager({ initialSkills }: { initialSkills: SkillRecord[] 
               </select>
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Badge</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Badge</label>
               <input
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
                 placeholder="Core Stack"
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Order</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Order</label>
               <input
                 type="number"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(Number(e.target.value))}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-slate-300">
+          <label className="flex items-center gap-2 text-sm text-zinc-300">
             <input
               type="checkbox"
               checked={visible}
@@ -204,27 +204,27 @@ export function SkillsManager({ initialSkills }: { initialSkills: SkillRecord[] 
         {CATEGORIES.map((cat) => {
           const items = skills.filter((s) => s.category === cat.key);
           return (
-            <div key={cat.key} className="rounded-2xl border border-slate-800 bg-[#0e1538] p-5">
+            <div key={cat.key} className="rounded-2xl border border-zinc-800 bg-[#111113] p-5">
               <h3 className="font-display text-lg font-semibold text-white mb-3">{cat.label}</h3>
               {items.length === 0 ? (
-                <p className="text-xs text-slate-500">No skills in this group.</p>
+                <p className="text-xs text-zinc-500">No skills in this group.</p>
               ) : (
                 <div className="space-y-2">
                   {items.map((s) => (
                     <div
                       key={s.id}
-                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0a0f28] border border-slate-800"
+                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0d0d10] border border-zinc-800"
                     >
                       <div className="min-w-0">
                         <span
                           className={`text-sm font-medium ${
-                            s.visible ? 'text-white' : 'text-slate-500 line-through'
+                            s.visible ? 'text-white' : 'text-zinc-500 line-through'
                           }`}
                         >
                           {s.name}
                         </span>
                         {s.badge && (
-                          <span className="ml-2 text-[10px] font-mono text-slate-400">
+                          <span className="ml-2 text-[10px] font-mono text-zinc-400">
                             {s.badge}
                           </span>
                         )}
@@ -232,14 +232,14 @@ export function SkillsManager({ initialSkills }: { initialSkills: SkillRecord[] 
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => toggleVisibility(s)}
-                          className="p-1.5 rounded-lg hover:bg-white/5 text-slate-400"
+                          className="p-1.5 rounded-lg hover:bg-white/5 text-zinc-400"
                           title={s.visible ? 'Hide' : 'Show'}
                         >
                           {s.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                         </button>
                         <button
                           onClick={() => openEdit(s)}
-                          className="p-1.5 rounded-lg hover:bg-white/5 text-cyan-400"
+                          className="p-1.5 rounded-lg hover:bg-white/5 text-emerald-400"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>

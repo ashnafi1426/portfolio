@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import {
@@ -104,7 +104,7 @@ export function AccountManager({
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-bold">Account &amp; Activity</h2>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-zinc-400">
           Manage your admin email, password, active sessions, 2FA, and audit log.
         </p>
       </div>
@@ -124,7 +124,7 @@ export function AccountManager({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <form
           onSubmit={handleEmailUpdate}
-          className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4"
+          className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4"
         >
           <h3 className="font-display text-lg font-semibold text-white">Change Email</h3>
           <input
@@ -132,7 +132,7 @@ export function AccountManager({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
           <input
             type="password"
@@ -140,7 +140,7 @@ export function AccountManager({
             placeholder="Current password"
             value={emailPassword}
             onChange={(e) => setEmailPassword(e.target.value)}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
           <button type="submit" className="btn btn-primary text-xs">
             Update Email
@@ -149,7 +149,7 @@ export function AccountManager({
 
         <form
           onSubmit={handlePasswordUpdate}
-          className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4"
+          className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4"
         >
           <h3 className="font-display text-lg font-semibold text-white">Change Password</h3>
           <input
@@ -158,7 +158,7 @@ export function AccountManager({
             placeholder="Current password"
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
           <input
             type="password"
@@ -166,7 +166,7 @@ export function AccountManager({
             placeholder="New password (10+ chars, upper/lower/number/symbol)"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
           <button type="submit" className="btn btn-primary text-xs">
             Update Password
@@ -175,15 +175,15 @@ export function AccountManager({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4">
+        <div className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4">
           <h3 className="font-display text-lg font-semibold text-white">Sessions</h3>
-          <p className="text-xs text-slate-400">Active sessions: {activeSessionCount}</p>
+          <p className="text-xs text-zinc-400">Active sessions: {activeSessionCount}</p>
           <button onClick={handleRevokeOthers} className="btn btn-ghost text-xs">
             Sign out of other sessions
           </button>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4">
+        <div className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4">
           <h3 className="font-display text-lg font-semibold text-white">
             Two-Factor Authentication
           </h3>
@@ -191,7 +191,7 @@ export function AccountManager({
             <div className="space-y-3">
               <p className="text-xs text-emerald-400 font-mono">2FA is enabled.</p>
               {recoveryCodes && (
-                <div className="p-3 rounded-xl bg-[#0a0f28] border border-slate-800">
+                <div className="p-3 rounded-xl bg-[#0d0d10] border border-zinc-800">
                   <div className="text-xs font-mono text-amber-300 mb-2">
                     Save these one-time recovery codes:
                   </div>
@@ -210,13 +210,13 @@ export function AccountManager({
             <form onSubmit={confirm2FA} className="space-y-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={qrDataUrl} alt="2FA QR code" className="w-36 h-36 rounded-lg bg-white p-1" />
-              <div className="text-[11px] font-mono text-slate-400">Secret: {secret}</div>
+              <div className="text-[11px] font-mono text-zinc-400">Secret: {secret}</div>
               <input
                 required
                 placeholder="Enter 6-digit code"
                 value={totpCode}
                 onChange={(e) => setTotpCode(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
               <button type="submit" className="btn btn-primary text-xs">
                 Verify &amp; Enable 2FA
@@ -230,19 +230,19 @@ export function AccountManager({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6">
+      <div className="rounded-2xl border border-zinc-800 bg-[#111113] p-6">
         <h3 className="font-display text-lg font-semibold text-white mb-4">Activity Log</h3>
         {activityLogs.length === 0 ? (
-          <p className="text-xs text-slate-400">No activity recorded yet.</p>
+          <p className="text-xs text-zinc-400">No activity recorded yet.</p>
         ) : (
-          <div className="divide-y divide-slate-800/80">
+          <div className="divide-y divide-zinc-800/80">
             {activityLogs.map((log) => (
               <div key={log.id} className="py-2.5 flex items-center justify-between gap-4 text-xs">
                 <div>
-                  <span className="font-mono text-cyan-400 mr-2">[{log.action}]</span>
-                  <span className="text-slate-200">{log.summary}</span>
+                  <span className="font-mono text-emerald-400 mr-2">[{log.action}]</span>
+                  <span className="text-zinc-200">{log.summary}</span>
                 </div>
-                <span className="font-mono text-slate-500 shrink-0">
+                <span className="font-mono text-zinc-500 shrink-0">
                   {new Date(log.createdAt).toLocaleString()}
                 </span>
               </div>

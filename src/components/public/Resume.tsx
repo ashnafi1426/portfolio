@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 
@@ -6,13 +6,13 @@ const careerTimeline = [
   {
     role: 'Full-Stack Web & Mobile App Developer',
     company: 'Freelance & Production Projects',
-    period: '2024 — Present',
+    period: '2024 â€” Present',
     location: 'Ethiopia',
     description:
       'Building full-stack web and mobile applications, REST APIs, and database-driven systems using Next.js, React, Vue.js, Laravel, Node.js, Flutter, and PostgreSQL.',
     achievements: [
-      'Built Executive Hotel — Multi-Tenant Hotel SaaS with tenant isolation, QR dining, and automated VAT/service charge billing',
-      'Built Kera Spare Tracker — Offline-First Multi-Tenant SaaS Mobile App in Flutter, Dart, Node.js, and Supabase',
+      'Built Executive Hotel â€” Multi-Tenant Hotel SaaS with tenant isolation, QR dining, and automated VAT/service charge billing',
+      'Built Kera Spare Tracker â€” Offline-First Multi-Tenant SaaS Mobile App in Flutter, Dart, Node.js, and Supabase',
       'Implemented secure authentication workflows, role-based access control, and relational schemas',
     ],
   },
@@ -34,7 +34,7 @@ const careerTimeline = [
     period: 'Undergraduate Student',
     location: 'Kombolcha, Ethiopia',
     description:
-      'Department of Software Engineering — core study in software architecture, data structures, algorithms, and database management systems.',
+      'Department of Software Engineering â€” core study in software architecture, data structures, algorithms, and database management systems.',
     achievements: [
       'Applying software engineering principles to real-world web and mobile systems',
       'Active builder of full-stack SaaS and offline-first mobile applications',
@@ -53,7 +53,7 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
   return (
     <section
       id="journey"
-      className="py-20 lg:py-28 border-b border-slate-800/80 bg-canvas relative"
+      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
     >
       <div className="container-site">
         <motion.div
@@ -94,23 +94,23 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-[#0e1538] rounded-2xl p-6 sm:p-7 border border-slate-800 shadow-sm relative pl-7 sm:pl-8 before:absolute before:left-3 sm:before:left-4 before:top-8 before:bottom-8 before:w-0.5 before:bg-[var(--accent)]/40"
+                className="bg-[#111113] rounded-2xl p-6 sm:p-7 border border-zinc-800 shadow-sm relative pl-7 sm:pl-8 before:absolute before:left-3 sm:before:left-4 before:top-8 before:bottom-8 before:w-0.5 before:bg-[var(--accent)]/40"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="font-mono text-xs font-semibold text-accent">{item.period}</span>
-                  <span className="text-xs text-slate-500 flex items-center gap-1">
+                  <span className="text-xs text-zinc-500 flex items-center gap-1">
                     <i className="bi bi-geo-alt"></i>
                     <span>{item.location}</span>
                   </span>
                 </div>
                 <h3 className="font-display text-xl font-bold text-white mb-1">{item.role}</h3>
-                <h4 className="text-sm font-semibold text-slate-300 mb-3">{item.company}</h4>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                <h4 className="text-sm font-semibold text-zinc-300 mb-3">{item.company}</h4>
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
                   {item.description}
                 </p>
-                <ul className="space-y-1.5 pt-3 border-t border-slate-800">
+                <ul className="space-y-1.5 pt-3 border-t border-zinc-800">
                   {item.achievements.map((ach, aIdx) => (
-                    <li key={aIdx} className="flex items-start gap-2 text-xs text-slate-400">
+                    <li key={aIdx} className="flex items-start gap-2 text-xs text-zinc-400">
                       <span className="text-accent font-bold">&bull;</span>
                       <span>{ach}</span>
                     </li>
@@ -121,29 +121,29 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#0e1538] rounded-2xl p-6 sm:p-7 border border-slate-800 shadow-sm">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400 mb-5">
+            <div className="bg-[#111113] rounded-2xl p-6 sm:p-7 border border-zinc-800 shadow-sm">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-5">
                 Technical Certifications &amp; Training
               </h3>
               <div className="space-y-3">
                 {certifications.map((cert, cIdx) => (
                   <div
                     key={cIdx}
-                    className="p-3.5 rounded-xl bg-[#0a0f28]/60 border border-slate-800 flex items-start gap-3.5"
+                    className="p-3.5 rounded-xl bg-[#0d0d10]/60 border border-zinc-800 flex items-start gap-3.5"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-white/[0.04] text-accent border border-slate-800 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-white/[0.04] text-accent border border-zinc-800 flex items-center justify-center shrink-0 mt-0.5">
                       <i className={`bi ${cert.icon}`}></i>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs sm:text-sm font-semibold text-slate-200 truncate">
+                        <h4 className="text-xs sm:text-sm font-semibold text-zinc-200 truncate">
                           {cert.title}
                         </h4>
-                        <span className="font-mono text-[10px] text-slate-500 ml-2">
+                        <span className="font-mono text-[10px] text-zinc-500 ml-2">
                           {cert.year}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 mt-0.5">{cert.issuer}</p>
+                      <p className="text-xs text-zinc-400 mt-0.5">{cert.issuer}</p>
                     </div>
                   </div>
                 ))}

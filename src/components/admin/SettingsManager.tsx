@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { updateSiteSettingsAction } from '@/lib/actions';
@@ -54,7 +54,7 @@ export function SettingsManager({ initialSettings }: { initialSettings: Settings
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-bold">Site Settings &amp; SEO</h2>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-zinc-400">
           Control page metadata, share image, footer text, and section visibility.
         </p>
       </div>
@@ -73,66 +73,66 @@ export function SettingsManager({ initialSettings }: { initialSettings: Settings
 
       <form
         onSubmit={handleSave}
-        className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-5"
+        className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-5"
       >
         <div>
-          <label className="block text-xs font-mono text-slate-400 mb-1">Site Title *</label>
+          <label className="block text-xs font-mono text-zinc-400 mb-1">Site Title *</label>
           <input
             required
             value={form.siteTitle}
             onChange={(e) => setForm({ ...form, siteTitle: e.target.value })}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-slate-400 mb-1">Meta Description *</label>
+          <label className="block text-xs font-mono text-zinc-400 mb-1">Meta Description *</label>
           <textarea
             required
             rows={2}
             value={form.metaDescription}
             onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Keywords</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Keywords</label>
             <input
               value={form.keywords}
               onChange={(e) => setForm({ ...form, keywords: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">Share Image URL *</label>
+            <label className="block text-xs font-mono text-zinc-400 mb-1">Share Image URL *</label>
             <input
               required
               value={form.shareImage}
               onChange={(e) => setForm({ ...form, shareImage: e.target.value })}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white font-mono"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white font-mono"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-slate-400 mb-1">Footer Text *</label>
+          <label className="block text-xs font-mono text-zinc-400 mb-1">Footer Text *</label>
           <input
             required
             value={form.footerText}
             onChange={(e) => setForm({ ...form, footerText: e.target.value })}
-            className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+            className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
           />
         </div>
 
-        <div className="pt-2 border-t border-slate-800">
-          <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+        <div className="pt-2 border-t border-zinc-800">
+          <div className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
             Section Visibility
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {toggles.map((t) => (
-              <label key={t.key} className="flex items-center gap-2 text-sm text-slate-300">
+              <label key={t.key} className="flex items-center gap-2 text-sm text-zinc-300">
                 <input
                   type="checkbox"
                   checked={Boolean(form[t.key])}

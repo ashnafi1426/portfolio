@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import {
@@ -103,7 +103,7 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold">Services</h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-zinc-400">
             Manage the services shown on your public portfolio.
           </p>
         </div>
@@ -128,24 +128,24 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
       {editingId && (
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-slate-800 bg-[#0e1538] p-6 space-y-4"
+          className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-mono text-slate-400 mb-1">Title *</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Title *</label>
               <input
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">Icon</label>
+              <label className="block text-xs font-mono text-zinc-400 mb-1">Icon</label>
               <select
                 value={icon}
                 onChange={(e) => setIcon(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               >
                 <option value="globe">Web / Globe</option>
                 <option value="smartphone">Mobile / Smartphone</option>
@@ -156,7 +156,7 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-slate-400 mb-1">
+            <label className="block text-xs font-mono text-zinc-400 mb-1">
               Short Description *
             </label>
             <textarea
@@ -164,13 +164,13 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
               rows={2}
               value={shortDescription}
               onChange={(e) => setShortDescription(e.target.value)}
-              className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">
+              <label className="block text-xs font-mono text-zinc-400 mb-1">
                 What Client Gets (one per line) *
               </label>
               <textarea
@@ -178,29 +178,29 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
                 rows={4}
                 value={clientGetsText}
                 onChange={(e) => setClientGetsText(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono text-slate-400 mb-1">
+              <label className="block text-xs font-mono text-zinc-400 mb-1">
                 Tools (comma separated)
               </label>
               <input
                 value={toolsText}
                 onChange={(e) => setToolsText(e.target.value)}
-                className="w-full rounded-xl bg-[#0a0f28] border border-slate-800 px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3 py-2 text-sm text-white"
               />
               <div className="flex items-center gap-4 mt-4">
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 mb-1">Order</label>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1">Order</label>
                   <input
                     type="number"
                     value={sortOrder}
                     onChange={(e) => setSortOrder(Number(e.target.value))}
-                    className="w-20 rounded-lg bg-[#0a0f28] border border-slate-800 px-2 py-1 text-sm text-white"
+                    className="w-20 rounded-lg bg-[#0d0d10] border border-zinc-800 px-2 py-1 text-sm text-white"
                   />
                 </div>
-                <label className="flex items-center gap-2 text-sm text-slate-300 mt-4">
+                <label className="flex items-center gap-2 text-sm text-zinc-300 mt-4">
                   <input
                     type="checkbox"
                     checked={visible}
@@ -231,7 +231,7 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
         {services.map((s) => (
           <div
             key={s.id}
-            className="rounded-2xl border border-slate-800 bg-[#0e1538] p-5 flex flex-col justify-between"
+            className="rounded-2xl border border-zinc-800 bg-[#111113] p-5 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -240,25 +240,25 @@ export function ServicesManager({ initialServices }: { initialServices: ServiceR
                   className={`text-[10px] font-mono px-2 py-0.5 rounded ${
                     s.visible
                       ? 'bg-emerald-500/20 text-emerald-300'
-                      : 'bg-slate-800 text-slate-400'
+                      : 'bg-zinc-800 text-zinc-400'
                   }`}
                 >
                   {s.visible ? 'Visible' : 'Hidden'}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-2">{s.shortDescription}</p>
+              <p className="text-xs text-zinc-400 mt-2">{s.shortDescription}</p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-zinc-800">
               <button
                 onClick={() => openEdit(s)}
-                className="p-2 rounded-lg border border-slate-800 hover:bg-white/5 text-cyan-400"
+                className="p-2 rounded-lg border border-zinc-800 hover:bg-white/5 text-emerald-400"
               >
                 <Edit3 className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => handleDelete(s)}
-                className="p-2 rounded-lg border border-slate-800 hover:bg-red-500/10 text-red-400"
+                className="p-2 rounded-lg border border-zinc-800 hover:bg-red-500/10 text-red-400"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>

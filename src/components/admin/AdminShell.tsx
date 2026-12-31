@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -66,7 +66,7 @@ export function AdminShell({
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
-      <div className="px-5 py-4 border-b border-slate-800/60 flex items-center justify-between">
+      <div className="px-5 py-4 border-b border-zinc-800/60 flex items-center justify-between">
         <Link
           href="/admin"
           className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1.5 border border-white/15 shadow-sm"
@@ -99,12 +99,12 @@ export function AdminShell({
               key={item.href}
               href={item.href}
               onClick={() => setDrawerOpen(false)}
-              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
+              className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600 ${
                 active
-                  ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30'
+                  ? 'bg-emerald-600/15 text-emerald-400 border border-emerald-600/30'
                   : lightMode
-                    ? 'text-slate-700 hover:bg-slate-200/70'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                    ? 'text-zinc-700 hover:bg-zinc-200/70'
+                    : 'text-zinc-300 hover:bg-white/5 hover:text-white'
               }`}
             >
               <span className="flex items-center gap-3">
@@ -112,7 +112,7 @@ export function AdminShell({
                 <span>{item.label}</span>
               </span>
               {item.href === '/admin/messages' && unreadCount > 0 && (
-                <span className="px-2 py-0.5 text-[11px] font-mono rounded-full bg-cyan-500 text-slate-950 font-bold">
+                <span className="px-2 py-0.5 text-[11px] font-mono rounded-full bg-emerald-600 text-slate-950 font-bold">
                   {unreadCount}
                 </span>
               )}
@@ -121,8 +121,8 @@ export function AdminShell({
         })}
       </nav>
 
-      <div className="p-3 border-t border-slate-800/60 space-y-1.5">
-        <div className="px-3 py-1.5 text-[11px] font-mono text-slate-400 truncate">
+      <div className="p-3 border-t border-zinc-800/60 space-y-1.5">
+        <div className="px-3 py-1.5 text-[11px] font-mono text-zinc-400 truncate">
           {adminEmail}
         </div>
         <Link
@@ -131,8 +131,8 @@ export function AdminShell({
           rel="noopener noreferrer"
           className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium ${
             lightMode
-              ? 'text-slate-700 hover:bg-slate-200/70'
-              : 'text-slate-300 hover:bg-white/5 hover:text-white'
+              ? 'text-zinc-700 hover:bg-zinc-200/70'
+              : 'text-zinc-300 hover:bg-white/5 hover:text-white'
           }`}
         >
           <ExternalLink className="w-4 h-4" />
@@ -152,13 +152,13 @@ export function AdminShell({
   return (
     <div
       className={`min-h-screen flex ${
-        lightMode ? 'bg-slate-100 text-slate-900' : 'bg-[#070b1e] text-slate-100'
+        lightMode ? 'bg-white text-slate-900' : 'bg-[#09090b] text-white'
       }`}
     >
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:block w-64 shrink-0 border-r ${
-          lightMode ? 'bg-white border-slate-200' : 'bg-[#0a0e27] border-slate-800'
+          lightMode ? 'bg-white border-zinc-200' : 'bg-[#09090b] border-zinc-800'
         }`}
       >
         <div className="sticky top-0 h-screen">
@@ -176,7 +176,7 @@ export function AdminShell({
           />
           <aside
             className={`relative w-64 max-w-[80vw] h-full z-10 border-r ${
-              lightMode ? 'bg-white border-slate-200' : 'bg-[#0a0e27] border-slate-800'
+              lightMode ? 'bg-white border-zinc-200' : 'bg-[#09090b] border-zinc-800'
             }`}
           >
             <SidebarContent />
@@ -189,8 +189,8 @@ export function AdminShell({
         <header
           className={`sticky top-0 z-30 h-16 px-4 sm:px-6 border-b flex items-center justify-between ${
             lightMode
-              ? 'bg-white/95 border-slate-200 backdrop-blur'
-              : 'bg-[#0a0e27]/95 border-slate-800 backdrop-blur'
+              ? 'bg-white/95 border-zinc-200 backdrop-blur'
+              : 'bg-[#09090b]/95 border-zinc-800 backdrop-blur'
           }`}
         >
           <div className="flex items-center gap-3">
@@ -209,8 +209,8 @@ export function AdminShell({
               onClick={toggleMode}
               className={`p-2 rounded-xl border text-xs flex items-center gap-1.5 ${
                 lightMode
-                  ? 'border-slate-200 hover:bg-slate-100 text-slate-700'
-                  : 'border-slate-800 hover:bg-white/5 text-slate-300'
+                  ? 'border-zinc-200 hover:bg-white text-zinc-700'
+                  : 'border-zinc-800 hover:bg-white/5 text-zinc-300'
               }`}
               aria-label="Toggle light or dark mode"
             >

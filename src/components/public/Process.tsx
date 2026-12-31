@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 
@@ -53,7 +53,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="py-20 lg:py-28 border-b border-slate-800/80 bg-canvas relative"
+      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
     >
       <div className="container-site">
         <motion.div
@@ -81,20 +81,20 @@ export function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-[#0e1538] rounded-2xl p-6 border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition-colors"
+              className="bg-[#111113] rounded-2xl p-6 border border-zinc-800 flex flex-col justify-between hover:border-zinc-700 transition-colors"
             >
               <div>
                 <div className="font-mono text-3xl font-bold text-accent mb-4 opacity-90">
                   {step.step}
                 </div>
                 <h3 className="font-display text-lg font-bold text-white mb-2">{step.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
                   {step.description}
                 </p>
               </div>
-              <ul className="space-y-2 pt-4 border-t border-slate-800/80">
+              <ul className="space-y-2 pt-4 border-t border-zinc-800/80">
                 {step.points.map((pt, pIdx) => (
-                  <li key={pIdx} className="flex items-start gap-2 text-xs text-slate-400">
+                  <li key={pIdx} className="flex items-start gap-2 text-xs text-zinc-400">
                     <span className="text-accent font-bold">&bull;</span>
                     <span>{pt}</span>
                   </li>

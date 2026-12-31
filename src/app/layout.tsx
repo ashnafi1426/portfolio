@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="classic"
+      data-theme="brand"
       className={`dark ${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
         />
       </head>
-      <body className="antialiased font-sans bg-canvas text-slate-100">
+      <body className="antialiased font-sans bg-canvas text-white">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

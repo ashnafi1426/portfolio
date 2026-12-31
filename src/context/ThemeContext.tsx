@@ -3,14 +3,8 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 export const themes = [
-  { id: 'classic', name: 'Classic', canvas: '#0a0e27', dot: '#00d8f6', accent: '#00d8f6' },
-  { id: 'neutral', name: 'Neutral', canvas: '#0e1117', dot: '#00d8f6', accent: '#00d8f6' },
-  { id: 'petrol', name: 'Petrol', canvas: '#061217', dot: '#00d8f6', accent: '#00d8f6' },
-  { id: 'espresso', name: 'Espresso', canvas: '#120e0c', dot: '#00d8f6', accent: '#00d8f6' },
-  { id: 'amber', name: 'Amber', canvas: '#0a0e27', dot: '#f59e0b', accent: '#f59e0b' },
-  { id: 'coral', name: 'Coral', canvas: '#0a0e27', dot: '#ff5a36', accent: '#ff5a36' },
-  { id: 'emerald', name: 'Emerald', canvas: '#0a0e27', dot: '#10b981', accent: '#10b981' },
-  { id: 'violet', name: 'Violet', canvas: '#0a0e27', dot: '#a855f7', accent: '#a855f7' },
+  { id: 'brand', name: 'Brand Black', canvas: '#09090b', dot: '#00a24b', accent: '#00a24b' },
+  { id: 'charcoal', name: 'Charcoal Black', canvas: '#121214', dot: '#00a24b', accent: '#00a24b' },
 ];
 
 type ThemeContextValue = {
@@ -28,11 +22,13 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [currentTheme, setCurrentTheme] = useState('classic');
+  const [currentTheme, setCurrentTheme] = useState('brand');
 
   useEffect(() => {
     const saved = localStorage.getItem('portfolio-theme');
-    if (saved) setCurrentTheme(saved);
+    if (saved && themes.some((t) => t.id === saved)) {
+      setCurrentTheme(saved);
+    }
   }, []);
 
   useEffect(() => {

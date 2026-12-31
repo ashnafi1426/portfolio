@@ -71,17 +71,17 @@ export function Header({ cvUrl }: HeaderProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || isMobileMenuOpen
-          ? 'bg-[#0a0e27]/95 backdrop-blur-md border-b border-slate-800/80 shadow-md'
+          ? 'bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800/80 shadow-md'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
       <nav
         aria-label="Main Navigation"
-        className="container-site flex items-center justify-between h-16 sm:h-20"
+        className="container-site flex items-center justify-between h-14 sm:h-16"
       >
         <button
           onClick={() => scrollToSection('home')}
-          className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 border border-white/15 shadow-sm hover:bg-white transition-all focus:outline-none shrink-0"
+          className="inline-flex items-center rounded-lg bg-white px-2.5 py-1 border border-white/15 shadow-sm hover:bg-zinc-100 transition-all focus:outline-none shrink-0"
           aria-label="Ashenafi Sileshi, home"
         >
           <Image
@@ -90,7 +90,7 @@ export function Header({ cvUrl }: HeaderProps) {
             width={624}
             height={136}
             unoptimized
-            className="h-7 sm:h-8 w-auto block object-contain"
+            className="h-6 sm:h-7 w-auto block object-contain"
             priority
           />
         </button>
@@ -103,7 +103,7 @@ export function Header({ cvUrl }: HeaderProps) {
               className={`text-[0.9375rem] font-medium transition-colors focus:outline-none ${
                 activeSection === link.id
                   ? 'text-white font-semibold'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               {link.label}
@@ -115,15 +115,15 @@ export function Header({ cvUrl }: HeaderProps) {
           <div className="relative">
             <button
               onClick={() => setIsThemeOpen(!isThemeOpen)}
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
               aria-label="Choose theme"
               title="Color theme"
             >
               <i className="bi bi-palette text-base"></i>
             </button>
             {isThemeOpen && (
-              <div className="absolute right-0 mt-2 w-44 rounded-xl bg-[#0e1538] border border-slate-800 shadow-2xl p-2 z-50">
-                <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+              <div className="absolute right-0 mt-2 w-44 rounded-xl bg-[#111113] border border-zinc-800 shadow-2xl p-2 z-50">
+                <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                   Theme
                 </div>
                 {themes.map((t) => (
@@ -136,7 +136,7 @@ export function Header({ cvUrl }: HeaderProps) {
                     className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
                       currentTheme === t.id
                         ? 'bg-white/10 text-white font-semibold'
-                        : 'text-slate-300 hover:bg-white/5'
+                        : 'text-zinc-300 hover:bg-white/5'
                     }`}
                   >
                     <span>{t.name}</span>
@@ -156,7 +156,7 @@ export function Header({ cvUrl }: HeaderProps) {
               download="Ashenafi_Sileshi_CV.jpg"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 bg-white/[0.03] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700 bg-white/[0.03] transition-colors"
             >
               <i className="bi bi-file-earmark-arrow-down text-accent"></i>
               <span>CV</span>
@@ -165,7 +165,7 @@ export function Header({ cvUrl }: HeaderProps) {
 
           <Link
             href="/admin"
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-slate-800/80 hover:border-slate-700 transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white border border-zinc-800/80 hover:border-zinc-700 transition-colors"
           >
             <i className="bi bi-shield-lock"></i>
             <span>Admin</span>
@@ -173,7 +173,7 @@ export function Header({ cvUrl }: HeaderProps) {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5"
+            className="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5"
             aria-label="Toggle navigation menu"
           >
             <i className={`bi ${isMobileMenuOpen ? 'bi-x-lg' : 'bi-list'} text-xl`}></i>
@@ -182,17 +182,17 @@ export function Header({ cvUrl }: HeaderProps) {
       </nav>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a0e27]/98 border-b border-slate-800 px-4 py-4 space-y-2">
+        <div className="lg:hidden bg-[#09090b]/98 border-b border-zinc-800 px-4 py-4 space-y-2">
           {navLinks.map((link) => (
             <button
               key={link.id}
               onClick={() => scrollToSection(link.id)}
-              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5"
+              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5"
             >
               {link.label}
             </button>
           ))}
-          <div className="pt-2 border-t border-slate-800 flex items-center gap-3">
+          <div className="pt-2 border-t border-zinc-800 flex items-center gap-3">
             {cvUrl && (
               <a
                 href={cvUrl}

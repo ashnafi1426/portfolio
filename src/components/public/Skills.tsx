@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 
@@ -61,7 +61,7 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
   return (
     <section
       id="skills"
-      className="py-20 lg:py-28 border-b border-slate-800/80 bg-canvas relative"
+      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
     >
       <div className="container-site">
         <motion.div
@@ -89,16 +89,16 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: catIndex * 0.08 }}
-              className="bg-[#0e1538] rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-sm hover:border-slate-700 transition-all duration-300"
+              className="bg-[#111113] rounded-2xl p-6 sm:p-8 border border-zinc-800 shadow-sm hover:border-zinc-700 transition-all duration-300"
             >
               <div className="flex items-center gap-3.5 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] text-accent border border-slate-800 flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-white/[0.04] text-accent border border-zinc-800 flex items-center justify-center text-lg">
                   <i className={`bi ${category.icon}`}></i>
                 </div>
                 <h3 className="font-display text-xl font-bold text-white">{category.title}</h3>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-400 mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed">
                 {category.description}
               </p>
 
@@ -106,13 +106,13 @@ export function Skills({ skills }: { skills: SkillItem[] }) {
                 {category.items.map((skill) => (
                   <div
                     key={skill.id}
-                    className="p-2.5 rounded-xl bg-[#0a0f28]/60 border border-slate-800/80 flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-xl bg-[#0d0d10]/60 border border-zinc-800/80 flex items-center justify-between gap-2"
                   >
-                    <span className="text-xs sm:text-sm font-medium text-slate-200 truncate">
+                    <span className="text-xs sm:text-sm font-medium text-zinc-200 truncate">
                       {skill.name}
                     </span>
                     {skill.badge && (
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#131b44] text-slate-400 border border-slate-800 shrink-0">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#1c1c21] text-zinc-400 border border-zinc-800 shrink-0">
                         {skill.badge}
                       </span>
                     )}

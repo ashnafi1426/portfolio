@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 
@@ -26,7 +26,7 @@ export function About({ profile }: AboutProps) {
   return (
     <section
       id="about"
-      className="py-20 lg:py-28 border-b border-slate-800/80 bg-canvas relative"
+      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
     >
       <div className="container-site">
         <motion.div
@@ -47,7 +47,7 @@ export function About({ profile }: AboutProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-7 space-y-5 text-slate-400 text-base sm:text-[1.0625rem] leading-[1.75]"
+            className="md:col-span-7 space-y-5 text-zinc-400 text-base sm:text-[1.0625rem] leading-[1.75]"
           >
             {paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
@@ -76,10 +76,10 @@ export function About({ profile }: AboutProps) {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="md:col-span-5 md:col-start-8"
           >
-            <dl className="flex flex-col divide-y divide-slate-800/80 border-y border-slate-800/80">
+            <dl className="flex flex-col divide-y divide-zinc-800/80 border-y border-zinc-800/80">
               {detailsList.map((item, idx) => (
                 <div key={idx} className="py-4">
-                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-slate-500">
+                  <dt className="font-mono text-[0.6875rem] tracking-[0.12em] uppercase text-zinc-500">
                     {item.label}
                   </dt>
                   <dd className="mt-1.5 flex items-center gap-2 text-white text-[0.9375rem]">

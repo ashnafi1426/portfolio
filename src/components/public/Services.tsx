@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 
@@ -17,7 +17,7 @@ export function Services({ services }: { services: ServiceItem[] }) {
   return (
     <section
       id="services"
-      className="py-20 lg:py-28 border-b border-slate-800/80 bg-canvas relative"
+      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
     >
       <div className="container-site">
         <motion.div
@@ -45,10 +45,10 @@ export function Services({ services }: { services: ServiceItem[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-[#0e1538] rounded-2xl p-7 border border-slate-800 shadow-sm hover:border-slate-700 transition-all flex flex-col justify-between"
+              className="bg-[#111113] rounded-2xl p-7 border border-zinc-800 shadow-sm hover:border-zinc-700 transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-white/[0.04] text-accent border border-slate-800 flex items-center justify-center text-lg mb-4">
+                <div className="w-10 h-10 rounded-xl bg-white/[0.04] text-accent border border-zinc-800 flex items-center justify-center text-lg mb-4">
                   <i
                     className={`bi ${
                       service.icon === 'smartphone'
@@ -61,19 +61,19 @@ export function Services({ services }: { services: ServiceItem[] }) {
                 </div>
 
                 <h3 className="font-display text-xl font-bold text-white mb-2">{service.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
                   {service.shortDescription}
                 </p>
               </div>
 
               <div className="space-y-4">
-                <div className="pt-4 border-t border-slate-800">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 block mb-2 font-semibold">
+                <div className="pt-4 border-t border-zinc-800">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 block mb-2 font-semibold">
                     What You Get
                   </span>
                   <div className="space-y-1.5">
                     {service.clientGets.map((item, dIdx) => (
-                      <div key={dIdx} className="flex items-center gap-2 text-xs text-slate-300">
+                      <div key={dIdx} className="flex items-center gap-2 text-xs text-zinc-300">
                         <span className="text-accent font-bold">&bull;</span>
                         <span>{item}</span>
                       </div>
