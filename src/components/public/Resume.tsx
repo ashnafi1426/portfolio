@@ -4,29 +4,40 @@ import { motion } from 'framer-motion';
 
 const careerTimeline = [
   {
-    role: 'Full-Stack Web and Mobile App Developer',
-    company: 'Freelance & Client Projects',
+    role: 'Full-Stack Web & Mobile App Developer',
+    company: 'Freelance & Production Projects',
     period: '2024 — Present',
-    location: 'Remote / Addis Ababa, Ethiopia',
+    location: 'Ethiopia',
     description:
-      'Engineering end-to-end web and mobile applications, custom management dashboards, and client platforms using Next.js, React, Node.js, Laravel, and PostgreSQL.',
+      'Building full-stack web and mobile applications, REST APIs, and database-driven systems using Next.js, React, Vue.js, Laravel, Node.js, Flutter, and PostgreSQL.',
     achievements: [
-      'Delivered 10+ web systems with responsive interfaces and optimized database architectures',
-      'Engineered real-time data streaming features with WebSocket and Redis caching',
-      'Implemented secure authentication workflows and role-based access control systems',
+      'Built Executive Hotel — Multi-Tenant Hotel SaaS with tenant isolation, QR dining, and automated VAT/service charge billing',
+      'Built Kera Spare Tracker — Offline-First Multi-Tenant SaaS Mobile App in Flutter, Dart, Node.js, and Supabase',
+      'Implemented secure authentication workflows, role-based access control, and relational schemas',
     ],
   },
   {
-    role: 'B.Sc. in Software Engineering',
-    company: 'Kombolcha Institute of Technology (KIOT)',
-    period: '2023 — Present (3rd Year)',
+    role: 'Software Development Intern',
+    company: 'Qelem Meda',
+    period: '3 Months',
+    location: 'Ethiopia',
+    description:
+      'Gained practical experience in software development within a professional engineering environment.',
+    achievements: [
+      'Collaborated with team members and strengthened software development and problem-solving skills',
+      'Improved technical knowledge through practical development tasks and debugging',
+    ],
+  },
+  {
+    role: 'B.Sc. in Software Engineering (Undergraduate)',
+    company: 'Wollo University, Kombolcha Institute of Technology',
+    period: 'Undergraduate Student',
     location: 'Kombolcha, Ethiopia',
     description:
-      'Rigorous study in software architecture, data structures, algorithms, database management systems, and systems engineering.',
+      'Department of Software Engineering — core study in software architecture, data structures, algorithms, and database management systems.',
     achievements: [
-      'Maintaining strong academic performance with 3.6+ GPA',
-      'Leading collaborative student engineering team projects',
-      'Active participant in technical problem-solving and software engineering workshops',
+      'Applying software engineering principles to real-world web and mobile systems',
+      'Active builder of full-stack SaaS and offline-first mobile applications',
     ],
   },
 ];
