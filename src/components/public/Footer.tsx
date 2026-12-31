@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -24,11 +24,11 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
   ];
 
   return (
-    <footer className="border-t border-zinc-800/80 bg-[#09090b] py-12 transition-colors">
+    <footer className="border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-[#09090b] py-12 transition-colors">
       <div className="container-site">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-800/60">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800/60">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center rounded-xl bg-white px-3 py-1.5 border border-white/15 shadow-sm">
+            <div className="inline-flex items-center rounded-xl bg-white px-3 py-1.5 border border-zinc-200 dark:border-white/15 shadow-sm">
               <Image
                 src="/images/brand-logo.png"
                 alt="Ashenafi Sileshi"
@@ -38,12 +38,18 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
                 className="h-7 w-auto block object-contain"
               />
             </div>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-2.5 max-w-sm">{footerText}</p>
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 max-w-sm">
+              {footerText}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="hover:text-white transition-colors">
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+              >
                 {link.label}
               </a>
             ))}
@@ -55,7 +61,7 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#111113] border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-accent transition-all text-sm"
+                className="w-9 h-9 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-accent transition-all text-sm"
                 aria-label="GitHub profile"
               >
                 <i className="bi bi-github"></i>
@@ -66,7 +72,7 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#111113] border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-accent transition-all text-sm"
+                className="w-9 h-9 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-accent transition-all text-sm"
                 aria-label="LinkedIn profile"
               >
                 <i className="bi bi-linkedin"></i>
@@ -77,7 +83,7 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
                 href={telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-[#111113] border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white hover:border-accent transition-all text-sm"
+                className="w-9 h-9 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-accent transition-all text-sm"
                 aria-label="Telegram chat"
               >
                 <i className="bi bi-telegram"></i>
@@ -92,15 +98,21 @@ export function Footer({ name, footerText, githubUrl, linkedinUrl, telegramUrl }
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-white transition-colors">
+            <Link
+              href="/privacy"
+              className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link
+              href="/terms"
+              className="hover:text-zinc-950 dark:hover:text-white transition-colors"
+            >
               Terms
             </Link>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="flex items-center gap-1.5 hover:text-white transition-colors font-mono text-[11px] uppercase tracking-wider"
+              className="flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white transition-colors font-mono text-[11px] uppercase tracking-wider"
             >
               <span>Back to top</span>
               <i className="bi bi-arrow-up text-accent"></i>

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { getPublicPortfolioData } from '@/lib/data';
 import { Header } from '@/components/public/Header';
 import { Hero } from '@/components/public/Hero';
@@ -81,7 +81,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-white">
+    <div className="min-h-screen flex flex-col bg-canvas text-zinc-950 dark:text-white">
       <Header
         cvUrl={resolvedProfile.cvUrl}
         phone={resolvedProfile.phone}

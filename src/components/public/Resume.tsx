@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { motion } from 'framer-motion';
 
@@ -53,7 +53,7 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
   return (
     <section
       id="journey"
-      className="py-16 lg:py-24 border-b border-zinc-200 bg-zinc-50 text-zinc-900 relative"
+      className="py-16 lg:py-24 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#0d0d10] text-zinc-900 dark:text-white relative"
     >
       <div className="container-site">
         <motion.div
@@ -65,12 +65,12 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
         >
           <div>
             <span className="section-label">
-              <b className="text-zinc-900">07</b> &middot; Journey &amp; Education
+              <b className="text-zinc-900 dark:text-white">07</b> &middot; Journey &amp; Education
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-950 leading-[1.15] max-w-2xl">
+            <h2 className="section-title max-w-2xl">
               Experience, study &amp; track record.
             </h2>
-            <p className="text-base sm:text-lg text-zinc-600 mt-4 max-w-2xl leading-relaxed">
+            <p className="section-intro">
               Academic foundation at KIOT combined with internship and production project
               engineering.
             </p>
@@ -96,7 +96,7 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="bg-white rounded-2xl p-6 sm:p-7 border border-zinc-200 shadow-sm relative pl-7 sm:pl-8 before:absolute before:left-3 sm:before:left-4 before:top-8 before:bottom-8 before:w-0.5 before:bg-accent/50"
+                className="bg-white dark:bg-[#111113] rounded-2xl p-6 sm:p-7 border border-zinc-200 dark:border-zinc-800 shadow-sm relative pl-7 sm:pl-8 before:absolute before:left-3 sm:before:left-4 before:top-8 before:bottom-8 before:w-0.5 before:bg-accent/50"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="font-mono text-xs font-semibold text-accent">{item.period}</span>
@@ -105,14 +105,21 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
                     <span>{item.location}</span>
                   </span>
                 </div>
-                <h3 className="font-display text-xl font-bold text-zinc-950 mb-1">{item.role}</h3>
-                <h4 className="text-sm font-semibold text-zinc-700 mb-3">{item.company}</h4>
-                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
+                <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white mb-1">
+                  {item.role}
+                </h3>
+                <h4 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-3">
+                  {item.company}
+                </h4>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
                   {item.description}
                 </p>
-                <ul className="space-y-1.5 pt-3 border-t border-zinc-200">
+                <ul className="space-y-1.5 pt-3 border-t border-zinc-200 dark:border-zinc-800">
                   {item.achievements.map((ach, aIdx) => (
-                    <li key={aIdx} className="flex items-start gap-2 text-xs text-zinc-600">
+                    <li
+                      key={aIdx}
+                      className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400"
+                    >
                       <span className="text-accent font-bold">&bull;</span>
                       <span>{ach}</span>
                     </li>
@@ -123,7 +130,7 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-zinc-200 shadow-sm">
+            <div className="bg-white dark:bg-[#111113] rounded-2xl p-6 sm:p-7 border border-zinc-200 dark:border-zinc-800 shadow-sm">
               <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-5">
                 Technical Certifications &amp; Training
               </h3>
@@ -131,21 +138,23 @@ export function Resume({ cvUrl }: { cvUrl: string | null }) {
                 {certifications.map((cert, cIdx) => (
                   <div
                     key={cIdx}
-                    className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-start gap-3.5"
+                    className="p-3.5 rounded-xl bg-zinc-50 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 flex items-start gap-3.5"
                   >
                     <div className="w-8 h-8 rounded-lg bg-[#00a24b]/10 text-accent border border-[#00a24b]/25 flex items-center justify-center shrink-0 mt-0.5">
                       <i className={`bi ${cert.icon}`}></i>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 truncate">
+                        <h4 className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-200 truncate">
                           {cert.title}
                         </h4>
                         <span className="font-mono text-[10px] text-zinc-500 ml-2">
                           {cert.year}
                         </span>
                       </div>
-                      <p className="text-xs text-zinc-600 mt-0.5">{cert.issuer}</p>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                        {cert.issuer}
+                      </p>
                     </div>
                   </div>
                 ))}

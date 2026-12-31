@@ -38,7 +38,7 @@ export function WhyChooseUs({
   return (
     <section
       id="why-us"
-      className="py-16 lg:py-24 border-b border-zinc-800/80 bg-[#0d0d10] relative"
+      className="py-16 lg:py-24 border-b border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#0d0d10] relative"
     >
       <div className="container-site">
         <motion.div
@@ -49,7 +49,7 @@ export function WhyChooseUs({
           className="mb-12"
         >
           <span className="section-label">
-            <b className="text-white">Why Work With Me</b>
+            <b className="text-zinc-950 dark:text-white">03</b> &middot; Why Work With Me
           </span>
           <h2 className="section-title max-w-2xl">
             Engineered for clarity, speed, and long-term reliability.
@@ -66,32 +66,36 @@ export function WhyChooseUs({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="rounded-2xl border border-zinc-800 bg-[#111113] p-6 hover:border-accent/60 transition-colors"
+                className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111113] p-6 hover:border-accent transition-colors"
               >
-                <div className="w-11 h-11 rounded-xl bg-accent/15 text-accent border border-accent/30 flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-xl bg-[#00a24b]/10 text-accent border border-[#00a24b]/25 flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-display text-lg font-bold text-white mb-2">{reason.title}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">{reason.description}</p>
+                <h3 className="font-display text-lg font-bold text-zinc-950 dark:text-white mb-2">
+                  {reason.title}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  {reason.description}
+                </p>
               </motion.div>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl border border-zinc-800 bg-[#111113] p-6">
-          <div className="text-center sm:border-r border-zinc-800 py-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111113] p-6">
+          <div className="text-center sm:border-r border-zinc-200 dark:border-zinc-800 py-2">
             <div className="font-display text-3xl sm:text-4xl font-bold text-accent">
               {yearsExperience}
             </div>
-            <div className="font-mono text-xs uppercase tracking-wider text-zinc-400 mt-1">
+            <div className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-1">
               Years Experience
             </div>
           </div>
-          <div className="text-center sm:border-r border-zinc-800 py-2">
-            <div className="font-display text-3xl sm:text-4xl font-bold text-white">
+          <div className="text-center sm:border-r border-zinc-200 dark:border-zinc-800 py-2">
+            <div className="font-display text-3xl sm:text-4xl font-bold text-zinc-950 dark:text-white">
               {systemsShipped}
             </div>
-            <div className="font-mono text-xs uppercase tracking-wider text-zinc-400 mt-1">
+            <div className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-1">
               Systems Shipped
             </div>
           </div>
@@ -99,7 +103,7 @@ export function WhyChooseUs({
             <div className="font-display text-3xl sm:text-4xl font-bold text-accent">
               {clientSatisfaction}
             </div>
-            <div className="font-mono text-xs uppercase tracking-wider text-zinc-400 mt-1">
+            <div className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mt-1">
               Client Satisfaction
             </div>
           </div>

@@ -2,15 +2,12 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 
-export const themes = [
-  { id: 'brand', name: 'Brand Black', canvas: '#09090b', dot: '#00a24b', accent: '#00a24b' },
-  { id: 'charcoal', name: 'Charcoal Black', canvas: '#121214', dot: '#00a24b', accent: '#00a24b' },
-];
+export type ColorMode = 'light' | 'dark';
 
 type ThemeContextValue = {
-  currentTheme: string;
-  selectTheme: (themeId: string) => void;
-  themes: typeof themes;
+  mode: ColorMode;
+  toggleMode: () => void;
+  setMode: (mode: ColorMode) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
@@ -22,29 +19,30 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [currentTheme, setCurrentTheme] = useState('brand');
+  const [mode, setMode] = useState<ColorMode>('light');
 
   useEffect(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    if (saved && themes.some((t) => t.id === saved)) {
-      setCurrentTheme(saved);
+    const saved = localStorage.getItem('portfolio-color-mode');
+    if (saved === 'dark' || saved === 'light') {
+      setMode(saved);
     }
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('portfolio-theme', currentTheme);
-  }, [currentTheme]);
+    const root = document.documentElement;
+    if (mode === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    root.setAttribute('data-mode', mode);
+    localStorage.setItem('portfolio-color-mode', mode);
+  }, [mode]);
+
+  const toggleMode = () => setMode((prev) => (prev === 'light' ? 'dark' : 'light'));
 
   return (
-    <ThemeContext.Provider
-      value={{
-        currentTheme,
-        selectTheme: (id) => setCurrentTheme(id),
-        themes,
-      }}
-    >
+    <ThemeContext.Provider value={{ mode, toggleMode, setMode }}>
       {children}
     </ThemeContext.Provider>
   );

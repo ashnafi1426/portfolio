@@ -43,7 +43,7 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
   return (
     <section
       id="projects"
-      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
+      className="py-16 lg:py-24 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-[#09090b] relative"
     >
       <div className="container-site">
         <motion.div
@@ -54,7 +54,7 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
           className="mb-12"
         >
           <span className="section-label">
-            <b className="text-white">02</b> &middot; Selected work
+            <b className="text-zinc-950 dark:text-white">05</b> &middot; Selected work
           </span>
           <h2 className="section-title max-w-2xl">
             Production systems, shipped and maintained.
@@ -65,7 +65,7 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
           </p>
         </motion.div>
 
-        <div className="flex flex-wrap gap-2 mb-16">
+        <div className="flex flex-wrap gap-2 mb-14">
           {[
             { id: 'all' as const, label: 'All Projects' },
             { id: 'WEB' as const, label: 'Web Applications' },
@@ -77,7 +77,7 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
                 filter === cat.id
                   ? 'btn-primary shadow-md'
-                  : 'bg-white/[0.04] text-zinc-400 hover:text-white border border-zinc-800'
+                  : 'bg-white dark:bg-white/[0.04] text-zinc-700 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-800'
               }`}
             >
               {cat.label}
@@ -103,7 +103,7 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
                 >
                   <div className="lg:col-span-7">
                     <div
-                      className="shot-frame aspect-[16/10] group cursor-pointer border border-zinc-800 bg-[#141417] rounded-2xl overflow-hidden relative shadow-2xl"
+                      className="shot-frame aspect-[16/10] group cursor-pointer border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141417] rounded-2xl overflow-hidden relative shadow-xl"
                       onClick={() => setSelectedProject(project)}
                     >
                       <Image
@@ -113,8 +113,8 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
                         sizes="(max-width: 1024px) 100vw, 60vw"
                         className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-[#09090b]/40 group-hover:bg-[#09090b]/60 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 duration-300">
-                        <span className="px-4 py-2 rounded-xl bg-slate-900/95 text-white text-xs font-semibold backdrop-blur-md border border-white/10 shadow-lg flex items-center gap-2">
+                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 duration-300">
+                        <span className="px-4 py-2 rounded-xl bg-zinc-900/95 text-white text-xs font-semibold backdrop-blur-md border border-white/10 shadow-lg flex items-center gap-2">
                           <span>Inspect architecture</span>
                           <i className="bi bi-arrows-fullscreen text-[11px] text-accent"></i>
                         </span>
@@ -124,18 +124,18 @@ export function Portfolio({ projects }: { projects: PublicProject[] }) {
 
                   <div className="lg:col-span-5 flex flex-col items-start">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono font-medium text-emerald-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         {project.statusLabel}
                       </span>
                       <span className="font-mono text-xs text-zinc-500">{project.category}</span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-white mb-2">
+                    <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-zinc-950 dark:text-white mb-2">
                       {project.title}
                     </h3>
 
-                    <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-5">
+                    <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
                       {project.summary}
                     </p>
 

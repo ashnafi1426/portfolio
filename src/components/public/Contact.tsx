@@ -111,17 +111,20 @@ export function Contact({ profile }: ContactProps) {
   ];
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-canvas relative">
+    <section
+      id="contact"
+      className="py-16 lg:py-24 bg-white dark:bg-[#09090b] text-zinc-950 dark:text-white relative"
+    >
       <div className="container-site">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-14"
+          className="mb-12"
         >
           <span className="section-label">
-            <b className="text-white">06</b> &middot; Contact
+            <b className="text-zinc-950 dark:text-white">08</b> &middot; Contact
           </span>
           <h2 className="section-title max-w-2xl">
             Have an idea? Let&apos;s build something useful.
@@ -137,17 +140,19 @@ export function Contact({ profile }: ContactProps) {
             {contactChannels.map((ch, idx) => (
               <div
                 key={idx}
-                className="bg-[#111113] rounded-2xl p-5 border border-zinc-800 flex items-center justify-between gap-4"
+                className="bg-zinc-50 dark:bg-[#111113] rounded-2xl p-5 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] text-accent border border-zinc-800 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#00a24b]/10 text-accent border border-[#00a24b]/25 flex items-center justify-center shrink-0">
                     <i className={`bi ${ch.icon}`}></i>
                   </div>
                   <div className="min-w-0">
                     <div className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                       {ch.label}
                     </div>
-                    <div className="text-sm font-medium text-white truncate">{ch.value}</div>
+                    <div className="text-sm font-medium text-zinc-950 dark:text-white truncate">
+                      {ch.value}
+                    </div>
                   </div>
                 </div>
 
@@ -155,7 +160,7 @@ export function Contact({ profile }: ContactProps) {
                   <button
                     type="button"
                     onClick={ch.action}
-                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-accent border border-zinc-800 shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-white dark:bg-white/5 hover:bg-zinc-100 dark:hover:bg-white/10 text-xs font-mono text-accent border border-zinc-200 dark:border-zinc-800 shrink-0"
                   >
                     {ch.actionLabel}
                   </button>
@@ -176,7 +181,7 @@ export function Contact({ profile }: ContactProps) {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="bg-[#111113] rounded-2xl p-6 sm:p-8 border border-zinc-800 space-y-5"
+              className="bg-zinc-50 dark:bg-[#111113] rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-zinc-800 space-y-5"
             >
               {/* Honeypot */}
               <input
@@ -192,7 +197,7 @@ export function Contact({ profile }: ContactProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-name" className="block text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -202,12 +207,12 @@ export function Contact({ profile }: ContactProps) {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                     placeholder="John Doe"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-email" className="block text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -217,7 +222,7 @@ export function Contact({ profile }: ContactProps) {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                     placeholder="john@example.com"
                   />
                 </div>
@@ -225,7 +230,7 @@ export function Contact({ profile }: ContactProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-type" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-type" className="block text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1.5">
                     Project Type
                   </label>
                   <select
@@ -233,7 +238,7 @@ export function Contact({ profile }: ContactProps) {
                     name="projectType"
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                   >
                     <option value="Web Application">Web Application</option>
                     <option value="Mobile Application">Mobile Application</option>
@@ -243,7 +248,7 @@ export function Contact({ profile }: ContactProps) {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="contact-budget" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                  <label htmlFor="contact-budget" className="block text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1.5">
                     Estimated Budget (Optional)
                   </label>
                   <input
@@ -252,14 +257,14 @@ export function Contact({ profile }: ContactProps) {
                     type="text"
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                     placeholder="e.g. $1,000 - $3,000"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="contact-subject" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                <label htmlFor="contact-subject" className="block text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1.5">
                   Subject
                 </label>
                 <input
@@ -268,13 +273,13 @@ export function Contact({ profile }: ContactProps) {
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                   placeholder="Project inquiry or collaboration"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-mono text-zinc-400 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1.5">
                   Message *
                 </label>
                 <textarea
@@ -284,7 +289,7 @@ export function Contact({ profile }: ContactProps) {
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full rounded-xl bg-[#0d0d10] border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-white focus:outline-none focus:border-[var(--accent)]"
                   placeholder="Tell me about your goals, timeline, and requirements..."
                 />
               </div>

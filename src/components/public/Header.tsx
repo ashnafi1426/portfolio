@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronDown, Phone, Menu, X, FileDown, Shield } from 'lucide-react';
+import { ChevronDown, Phone, Menu, X, FileDown, Shield, Sun, Moon } from 'lucide-react';
+import { useTheme } from '@/context/ThemeContext';
 
 type HeaderProps = {
   cvUrl?: string | null;
@@ -17,6 +18,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const servicesRef = useRef<HTMLDivElement>(null);
+  const { mode, toggleMode } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,8 +66,8 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
     <header
       className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || isMobileMenuOpen
-          ? 'bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800 shadow-lg'
-          : 'bg-[#09090b]/90 backdrop-blur-sm border-b border-zinc-900'
+          ? 'bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 shadow-sm'
+          : 'bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-sm border-b border-zinc-200/70 dark:border-zinc-900'
       }`}
     >
       <nav
@@ -74,7 +76,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
       >
         <button
           onClick={() => scrollToSection('home')}
-          className="inline-flex items-center rounded-lg bg-white px-2.5 py-1 border border-white/15 shadow-sm hover:bg-zinc-100 transition-all focus:outline-none shrink-0"
+          className="inline-flex items-center rounded-lg bg-white px-2.5 py-1 border border-zinc-200 dark:border-white/15 shadow-sm hover:bg-zinc-50 transition-all focus:outline-none shrink-0"
           aria-label="Ashenafi Sileshi, home"
         >
           <Image
@@ -93,7 +95,9 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
           <button
             onClick={() => scrollToSection('home')}
             className={`text-sm font-medium transition-colors ${
-              activeSection === 'home' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+              activeSection === 'home'
+                ? 'text-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Home
@@ -101,7 +105,9 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
           <button
             onClick={() => scrollToSection('about')}
             className={`text-sm font-medium transition-colors ${
-              activeSection === 'about' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+              activeSection === 'about'
+                ? 'text-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             About
@@ -112,18 +118,22 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
             <button
               onClick={() => setIsServicesOpen(!isServicesOpen)}
               className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
-                activeSection === 'services' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+                activeSection === 'services'
+                  ? 'text-accent font-semibold'
+                  : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
               }`}
               aria-expanded={isServicesOpen}
             >
               <span>Services</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`}
+              />
             </button>
             {isServicesOpen && (
-              <div className="absolute left-0 mt-2 w-60 rounded-xl bg-[#111113] border border-zinc-800 shadow-2xl p-2 z-50">
+              <div className="absolute left-0 mt-2 w-60 rounded-xl bg-white dark:bg-[#111113] border border-zinc-200 dark:border-zinc-800 shadow-2xl p-2 z-50">
                 <button
                   onClick={() => scrollToSection('services')}
-                  className="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-accent hover:bg-white/5"
+                  className="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-accent hover:bg-zinc-100 dark:hover:bg-white/5"
                 >
                   All Services
                 </button>
@@ -131,7 +141,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
                   <button
                     key={s.id}
                     onClick={() => scrollToSection('services')}
-                    className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-300 hover:text-white hover:bg-white/5 truncate"
+                    className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 truncate"
                   >
                     {s.title}
                   </button>
@@ -143,7 +153,9 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
           <button
             onClick={() => scrollToSection('projects')}
             className={`text-sm font-medium transition-colors ${
-              activeSection === 'projects' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+              activeSection === 'projects'
+                ? 'text-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Work
@@ -151,7 +163,9 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
           <button
             onClick={() => scrollToSection('skills')}
             className={`text-sm font-medium transition-colors ${
-              activeSection === 'skills' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+              activeSection === 'skills'
+                ? 'text-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Stack
@@ -159,7 +173,9 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
           <button
             onClick={() => scrollToSection('contact')}
             className={`text-sm font-medium transition-colors ${
-              activeSection === 'contact' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+              activeSection === 'contact'
+                ? 'text-accent font-semibold'
+                : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white'
             }`}
           >
             Contact
@@ -167,16 +183,26 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
         </div>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           {phone && (
             <a
               href={`tel:${phone.replace(/\s+/g, '')}`}
-              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-accent transition-colors"
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-accent" />
               <span>{phone}</span>
             </a>
           )}
+
+          {/* Light / Dark Mode Toggle */}
+          <button
+            onClick={toggleMode}
+            className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111113] text-zinc-700 dark:text-zinc-300 hover:border-accent hover:text-accent transition-colors"
+            aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          >
+            {mode === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+          </button>
 
           {cvUrl && (
             <a
@@ -184,7 +210,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
               download="Ashenafi_Sileshi_CV.jpg"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white border border-zinc-800 hover:border-accent bg-[#111113] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 hover:border-accent bg-zinc-50 dark:bg-[#111113] transition-colors"
             >
               <FileDown className="w-3.5 h-3.5 text-accent" />
               <span>CV</span>
@@ -193,7 +219,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
 
           <Link
             href="/admin"
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-300 hover:text-white border border-zinc-800 hover:border-accent transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-zinc-800 hover:border-accent transition-colors"
           >
             <Shield className="w-3.5 h-3.5 text-accent" />
             <span>Admin</span>
@@ -201,7 +227,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5"
+            className="lg:hidden p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5"
             aria-label="Toggle navigation menu"
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -211,7 +237,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
 
       {/* Mobile Slide-in Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#09090b] border-b border-zinc-800 px-4 py-4 space-y-1.5">
+        <div className="lg:hidden bg-white dark:bg-[#09090b] border-b border-zinc-200 dark:border-zinc-800 px-4 py-4 space-y-1.5">
           {[
             { id: 'home', label: 'Home' },
             { id: 'about', label: 'About' },
@@ -223,12 +249,12 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
             <button
               key={link.id}
               onClick={() => scrollToSection(link.id)}
-              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5"
+              className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5"
             >
               {link.label}
             </button>
           ))}
-          <div className="pt-3 border-t border-zinc-800 flex items-center gap-3">
+          <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
             {cvUrl && (
               <a
                 href={cvUrl}
