@@ -4,11 +4,12 @@ import { Header } from '@/components/public/Header';
 import { Hero } from '@/components/public/Hero';
 import { TechStrip } from '@/components/public/TechStrip';
 import { About } from '@/components/public/About';
+import { Services } from '@/components/public/Services';
+import { WhyChooseUs } from '@/components/public/WhyChooseUs';
+import { Process } from '@/components/public/Process';
 import { Portfolio } from '@/components/public/Portfolio';
 import { Skills } from '@/components/public/Skills';
-import { Process } from '@/components/public/Process';
 import { Resume } from '@/components/public/Resume';
-import { Services } from '@/components/public/Services';
 import { Contact } from '@/components/public/Contact';
 import { Footer } from '@/components/public/Footer';
 import { ScrollToTop } from '@/components/public/ScrollToTop';
@@ -81,18 +82,27 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-white">
-      <Header cvUrl={resolvedProfile.cvUrl} />
+      <Header
+        cvUrl={resolvedProfile.cvUrl}
+        phone={resolvedProfile.phone}
+        services={services.map((s) => ({ id: s.id, title: s.title }))}
+      />
       <main className="flex-1">
         {resolvedSettings.showHero && <Hero profile={resolvedProfile} />}
         {resolvedSettings.showTechStrip && (
           <TechStrip items={skills.map((s) => ({ id: s.id, name: s.name }))} />
         )}
         {resolvedSettings.showAbout && <About profile={resolvedProfile} />}
+        {resolvedSettings.showServices && <Services services={services} />}
+        <WhyChooseUs
+          yearsExperience={resolvedProfile.yearsExperience}
+          systemsShipped={resolvedProfile.systemsShipped}
+          clientSatisfaction={resolvedProfile.clientSatisfaction}
+        />
+        {resolvedSettings.showProcess && <Process />}
         {resolvedSettings.showProjects && <Portfolio projects={projects} />}
         {resolvedSettings.showSkills && <Skills skills={skills} />}
-        {resolvedSettings.showProcess && <Process />}
         {resolvedSettings.showResume && <Resume cvUrl={resolvedProfile.cvUrl} />}
-        {resolvedSettings.showServices && <Services services={services} />}
         {resolvedSettings.showContact && <Contact profile={resolvedProfile} />}
       </main>
       <Footer

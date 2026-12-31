@@ -5,47 +5,27 @@ import { motion } from 'framer-motion';
 const engineeringProcess = [
   {
     step: '01',
-    title: 'Understand & Discover',
+    title: 'Discover & Scope',
     description:
-      'Clarify user workflows, target edge cases, and core business requirements before writing a single line of code.',
-    points: [
-      'Deconstruct system requirements',
-      'Map user journeys and edge cases',
-      'Define measurable delivery milestones',
-    ],
+      'Clarify user workflows, target edge cases, and core business requirements before writing code.',
   },
   {
     step: '02',
     title: 'Plan & Architect',
     description:
-      'Structure clean database models, API contracts, and component hierarchies for resilience and maintainability.',
-    points: [
-      'Relational schema & migration design',
-      'RESTful endpoint specification',
-      'Component hierarchy & state boundaries',
-    ],
+      'Structure clean database schemas, API contracts, and component hierarchies for maintainability.',
   },
   {
     step: '03',
     title: 'Build & Integrate',
     description:
-      'Implement clean, modular code with responsive layouts, secure authentication, and optimized queries.',
-    points: [
-      'Accessible, mobile-first frontend',
-      'Type-safe, validated API routes',
-      'Third-party integrations & payment gateways',
-    ],
+      'Implement modular, mobile-first interfaces with validated APIs and secure authentication.',
   },
   {
     step: '04',
-    title: 'Validate & Deploy',
+    title: 'Test & Launch',
     description:
-      'Audit performance, verify cross-browser responsiveness, and launch with continuous deployment workflows.',
-    points: [
-      'End-to-end workflow verification',
-      'Lighthouse performance optimization',
-      'Production CI/CD deployment',
-    ],
+      'Verify cross-device behavior, run automated checks, and deploy cleanly to production.',
   },
 ];
 
@@ -53,7 +33,7 @@ export function Process() {
   return (
     <section
       id="process"
-      className="py-20 lg:py-28 border-b border-zinc-800/80 bg-canvas relative"
+      className="py-16 lg:py-24 border-b border-zinc-800/80 bg-canvas relative"
     >
       <div className="container-site">
         <motion.div
@@ -61,47 +41,38 @@ export function Process() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-14"
+          className="mb-12"
         >
           <span className="section-label">
-            <b className="text-white">04</b> &middot; Process
+            <b className="text-white">04</b> &middot; Work Process
           </span>
-          <h2 className="section-title max-w-2xl">How I approach software problems.</h2>
-          <p className="section-intro">
-            A structured development discipline that turns ambitious product concepts into
-            predictable, stable releases.
-          </p>
+          <h2 className="section-title max-w-2xl">How every project goes from idea to launch.</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {engineeringProcess.map((step, idx) => (
-            <motion.div
-              key={step.step}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-[#111113] rounded-2xl p-6 border border-zinc-800 flex flex-col justify-between hover:border-zinc-700 transition-colors"
-            >
-              <div>
-                <div className="font-mono text-3xl font-bold text-accent mb-4 opacity-90">
+        {/* Horizontal timeline on desktop, vertical on mobile */}
+        <div className="relative">
+          <div
+            className="hidden lg:block absolute top-8 left-8 right-8 h-0.5 bg-zinc-800"
+            aria-hidden="true"
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 relative">
+            {engineeringProcess.map((step, idx) => (
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="bg-[#111113] rounded-2xl p-6 border border-zinc-800 flex flex-col gap-3 relative hover:border-accent/60 transition-colors"
+              >
+                <div className="w-10 h-10 rounded-full bg-accent text-white font-mono text-sm font-bold flex items-center justify-center shadow-md">
                   {step.step}
                 </div>
-                <h3 className="font-display text-lg font-bold text-white mb-2">{step.title}</h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
-                  {step.description}
-                </p>
-              </div>
-              <ul className="space-y-2 pt-4 border-t border-zinc-800/80">
-                {step.points.map((pt, pIdx) => (
-                  <li key={pIdx} className="flex items-start gap-2 text-xs text-zinc-400">
-                    <span className="text-accent font-bold">&bull;</span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                <h3 className="font-display text-lg font-bold text-white">{step.title}</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

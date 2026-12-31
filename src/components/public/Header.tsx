@@ -3,25 +3,26 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTheme } from '@/context/ThemeContext';
+import { ChevronDown, Phone, Menu, X, FileDown, Shield } from 'lucide-react';
 
 type HeaderProps = {
   cvUrl?: string | null;
+  phone?: string | null;
+  services?: Array<{ id: string; title: string }>;
 };
 
-export function Header({ cvUrl }: HeaderProps) {
+export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isThemeOpen, setIsThemeOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const { currentTheme, selectTheme, themes } = useTheme();
-  const themeMenuRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-      const sections = ['home', 'about', 'projects', 'skills', 'process', 'services', 'contact'];
-      const scrollPos = window.scrollY + 200;
+      setIsScrolled(window.scrollY > 20);
+      const sections = ['home', 'about', 'services', 'why-us', 'process', 'projects', 'contact'];
+      const scrollPos = window.scrollY + 180;
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
@@ -40,44 +41,36 @@ export function Header({ cvUrl }: HeaderProps) {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (themeMenuRef.current && !themeMenuRef.current.contains(event.target as Node)) {
-        setIsThemeOpen(false);
+      if (servicesRef.current && !servicesRef.current.contains(event.target as Node)) {
+        setIsServicesOpen(false);
       }
     };
-    if (isThemeOpen) document.addEventListener('mousedown', handleClickOutside);
+    if (isServicesOpen) document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isThemeOpen]);
+  }, [isServicesOpen]);
 
   const scrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
+    setIsServicesOpen(false);
     const element = document.getElementById(sectionId);
     if (element) {
-      const yOffset = -70;
+      const yOffset = -68;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
-  const navLinks = [
-    { id: 'about', label: 'About' },
-    { id: 'projects', label: 'Work' },
-    { id: 'skills', label: 'Stack' },
-    { id: 'process', label: 'Process' },
-    { id: 'services', label: 'Services' },
-    { id: 'contact', label: 'Contact' },
-  ];
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || isMobileMenuOpen
-          ? 'bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800/80 shadow-md'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-[#09090b]/95 backdrop-blur-md border-b border-zinc-800 shadow-lg'
+          : 'bg-[#09090b]/90 backdrop-blur-sm border-b border-zinc-900'
       }`}
     >
       <nav
         aria-label="Main Navigation"
-        className="container-site flex items-center justify-between h-14 sm:h-16"
+        className="container-site flex items-center justify-between h-16"
       >
         <button
           onClick={() => scrollToSection('home')}
@@ -95,60 +88,95 @@ export function Header({ cvUrl }: HeaderProps) {
           />
         </button>
 
-        <div className="hidden lg:flex items-center gap-7 xl:gap-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollToSection(link.id)}
-              className={`text-[0.9375rem] font-medium transition-colors focus:outline-none ${
-                activeSection === link.id
-                  ? 'text-white font-semibold'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              {link.label}
-            </button>
-          ))}
-        </div>
+        {/* Desktop Links */}
+        <div className="hidden lg:flex items-center gap-6">
+          <button
+            onClick={() => scrollToSection('home')}
+            className={`text-sm font-medium transition-colors ${
+              activeSection === 'home' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            Home
+          </button>
+          <button
+            onClick={() => scrollToSection('about')}
+            className={`text-sm font-medium transition-colors ${
+              activeSection === 'about' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            About
+          </button>
 
-        <div className="flex items-center gap-2.5 sm:gap-3 relative" ref={themeMenuRef}>
-          <div className="relative">
+          {/* Services Dropdown */}
+          <div className="relative" ref={servicesRef}>
             <button
-              onClick={() => setIsThemeOpen(!isThemeOpen)}
-              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-              aria-label="Choose theme"
-              title="Color theme"
+              onClick={() => setIsServicesOpen(!isServicesOpen)}
+              className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+                activeSection === 'services' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+              }`}
+              aria-expanded={isServicesOpen}
             >
-              <i className="bi bi-palette text-base"></i>
+              <span>Services</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
             </button>
-            {isThemeOpen && (
-              <div className="absolute right-0 mt-2 w-44 rounded-xl bg-[#111113] border border-zinc-800 shadow-2xl p-2 z-50">
-                <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-                  Theme
-                </div>
-                {themes.map((t) => (
+            {isServicesOpen && (
+              <div className="absolute left-0 mt-2 w-60 rounded-xl bg-[#111113] border border-zinc-800 shadow-2xl p-2 z-50">
+                <button
+                  onClick={() => scrollToSection('services')}
+                  className="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-accent hover:bg-white/5"
+                >
+                  All Services
+                </button>
+                {services.map((s) => (
                   <button
-                    key={t.id}
-                    onClick={() => {
-                      selectTheme(t.id);
-                      setIsThemeOpen(false);
-                    }}
-                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
-                      currentTheme === t.id
-                        ? 'bg-white/10 text-white font-semibold'
-                        : 'text-zinc-300 hover:bg-white/5'
-                    }`}
+                    key={s.id}
+                    onClick={() => scrollToSection('services')}
+                    className="w-full text-left px-3 py-2 rounded-lg text-xs text-zinc-300 hover:text-white hover:bg-white/5 truncate"
                   >
-                    <span>{t.name}</span>
-                    <span
-                      className="w-3 h-3 rounded-full border border-white/20"
-                      style={{ backgroundColor: t.dot }}
-                    />
+                    {s.title}
                   </button>
                 ))}
               </div>
             )}
           </div>
+
+          <button
+            onClick={() => scrollToSection('projects')}
+            className={`text-sm font-medium transition-colors ${
+              activeSection === 'projects' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            Work
+          </button>
+          <button
+            onClick={() => scrollToSection('skills')}
+            className={`text-sm font-medium transition-colors ${
+              activeSection === 'skills' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            Stack
+          </button>
+          <button
+            onClick={() => scrollToSection('contact')}
+            className={`text-sm font-medium transition-colors ${
+              activeSection === 'contact' ? 'text-accent font-semibold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            Contact
+          </button>
+        </div>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {phone && (
+            <a
+              href={`tel:${phone.replace(/\s+/g, '')}`}
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-accent transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-accent" />
+              <span>{phone}</span>
+            </a>
+          )}
 
           {cvUrl && (
             <a
@@ -156,18 +184,18 @@ export function Header({ cvUrl }: HeaderProps) {
               download="Ashenafi_Sileshi_CV.jpg"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-zinc-300 hover:text-white border border-zinc-800 hover:border-zinc-700 bg-white/[0.03] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white border border-zinc-800 hover:border-accent bg-[#111113] transition-colors"
             >
-              <i className="bi bi-file-earmark-arrow-down text-accent"></i>
+              <FileDown className="w-3.5 h-3.5 text-accent" />
               <span>CV</span>
             </a>
           )}
 
           <Link
             href="/admin"
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono text-zinc-400 hover:text-white border border-zinc-800/80 hover:border-zinc-700 transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-300 hover:text-white border border-zinc-800 hover:border-accent transition-colors"
           >
-            <i className="bi bi-shield-lock"></i>
+            <Shield className="w-3.5 h-3.5 text-accent" />
             <span>Admin</span>
           </Link>
 
@@ -176,14 +204,22 @@ export function Header({ cvUrl }: HeaderProps) {
             className="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5"
             aria-label="Toggle navigation menu"
           >
-            <i className={`bi ${isMobileMenuOpen ? 'bi-x-lg' : 'bi-list'} text-xl`}></i>
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </nav>
 
+      {/* Mobile Slide-in Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-[#09090b]/98 border-b border-zinc-800 px-4 py-4 space-y-2">
-          {navLinks.map((link) => (
+        <div className="lg:hidden bg-[#09090b] border-b border-zinc-800 px-4 py-4 space-y-1.5">
+          {[
+            { id: 'home', label: 'Home' },
+            { id: 'about', label: 'About' },
+            { id: 'services', label: 'Services' },
+            { id: 'projects', label: 'Work' },
+            { id: 'skills', label: 'Stack' },
+            { id: 'contact', label: 'Contact' },
+          ].map((link) => (
             <button
               key={link.id}
               onClick={() => scrollToSection(link.id)}
@@ -192,12 +228,11 @@ export function Header({ cvUrl }: HeaderProps) {
               {link.label}
             </button>
           ))}
-          <div className="pt-2 border-t border-zinc-800 flex items-center gap-3">
+          <div className="pt-3 border-t border-zinc-800 flex items-center gap-3">
             {cvUrl && (
               <a
                 href={cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Ashenafi_Sileshi_CV.jpg"
                 className="btn btn-ghost text-xs py-2 flex-1"
               >
                 Download CV
