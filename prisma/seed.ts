@@ -394,12 +394,82 @@ async function main() {
     });
   }
 
+  const extraServices = [
+    {
+      title: 'Social Media Management',
+      shortDescription:
+        'Consistent brand presence across Instagram, TikTok, Facebook, and LinkedIn with planned calendars, community replies, and monthly growth reports.',
+      clientGets: [
+        'Monthly content calendar',
+        'Page management & scheduling',
+        'Community inbox & comment replies',
+        'Monthly growth & reach report',
+      ],
+      tools: ['Meta Business Suite', 'TikTok Studio', 'Analytics'],
+      icon: 'layers',
+      sortOrder: 4,
+      visible: true,
+    },
+    {
+      title: 'Content Creation (Vertical Video)',
+      shortDescription:
+        'Scroll-stopping 9:16 vertical videos framed for TikTok and Reels—from script & hook planning to filming, editing, and design.',
+      clientGets: [
+        'Scripts & attention hooks',
+        '9:16 filming & video editing',
+        'Motion captions & sound sync',
+        'Branded visual graphics',
+      ],
+      tools: ['CapCut', 'Premiere / DaVinci', 'Canva / Figma'],
+      icon: 'smartphone',
+      sortOrder: 5,
+      visible: true,
+    },
+    {
+      title: 'Paid Advertising (Meta, TikTok, Google)',
+      shortDescription:
+        'ROI-focused ad campaigns on Meta, TikTok, and Google with audience targeting, creative testing, and conversion tracking.',
+      clientGets: [
+        'Campaign setup & pixel tracking',
+        'Audience targeting & retargeting',
+        'Ad creative A/B testing',
+        'Cost-per-lead optimization',
+      ],
+      tools: ['Meta Ads Manager', 'TikTok Ads', 'Google Ads'],
+      icon: 'globe',
+      sortOrder: 6,
+      visible: true,
+    },
+  ];
+
+  for (const svc of extraServices) {
+    const existingSvc = await prisma.service.findFirst({
+      where: { title: svc.title },
+      select: { id: true },
+    });
+    if (!existingSvc) {
+      await prisma.service.create({ data: svc });
+    }
+  }
+
   const skills: Array<{
     name: string;
     category: SkillCategory;
     badge: string;
     sortOrder: number;
   }> = [
+    { name: 'Page Management', category: SkillCategory.SOCIAL_MEDIA, badge: 'Social Media', sortOrder: 1 },
+    { name: 'Content Calendar', category: SkillCategory.SOCIAL_MEDIA, badge: 'Planning', sortOrder: 2 },
+    { name: 'Community Replies', category: SkillCategory.SOCIAL_MEDIA, badge: 'Engagement', sortOrder: 3 },
+    { name: 'Monthly Growth Reports', category: SkillCategory.SOCIAL_MEDIA, badge: 'Analytics', sortOrder: 4 },
+    { name: 'Scripts & Hooks', category: SkillCategory.CONTENT, badge: 'Copywriting', sortOrder: 1 },
+    { name: 'Filming & Production', category: SkillCategory.CONTENT, badge: 'Video', sortOrder: 2 },
+    { name: '9:16 Video Editing', category: SkillCategory.CONTENT, badge: 'Reels / TikTok', sortOrder: 3 },
+    { name: 'Visual Design', category: SkillCategory.CONTENT, badge: 'Creative', sortOrder: 4 },
+    { name: 'Meta Ads (FB / IG)', category: SkillCategory.ADVERTISING, badge: 'Paid Social', sortOrder: 1 },
+    { name: 'TikTok Ads', category: SkillCategory.ADVERTISING, badge: 'Paid Video', sortOrder: 2 },
+    { name: 'Google Ads', category: SkillCategory.ADVERTISING, badge: 'Search & Display', sortOrder: 3 },
+    { name: 'Audience Targeting', category: SkillCategory.ADVERTISING, badge: 'Optimization', sortOrder: 4 },
     { name: 'React.js', category: SkillCategory.FRONTEND, badge: 'Core Stack', sortOrder: 1 },
     { name: 'Next.js', category: SkillCategory.FRONTEND, badge: 'App Router', sortOrder: 2 },
     { name: 'TypeScript', category: SkillCategory.FRONTEND, badge: 'Type Safety', sortOrder: 3 },

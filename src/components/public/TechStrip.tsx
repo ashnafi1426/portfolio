@@ -1,4 +1,4 @@
-﻿export function TechStrip({ items }: { items: Array<{ id: string; name: string }> }) {
+export function TechStrip({ items }: { items: Array<{ id: string; name: string }> }) {
   if (items.length === 0) return null;
   const repeated = [...items, ...items, ...items];
 

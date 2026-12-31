@@ -8,8 +8,10 @@ import { Services } from '@/components/public/Services';
 import { WhyChooseUs } from '@/components/public/WhyChooseUs';
 import { Process } from '@/components/public/Process';
 import { Portfolio } from '@/components/public/Portfolio';
+import { MadeForPhone } from '@/components/public/MadeForPhone';
 import { Skills } from '@/components/public/Skills';
 import { Resume } from '@/components/public/Resume';
+import { FaqAccordion } from '@/components/public/FaqAccordion';
 import { Contact } from '@/components/public/Contact';
 import { Footer } from '@/components/public/Footer';
 import { ScrollToTop } from '@/components/public/ScrollToTop';
@@ -101,8 +103,10 @@ export default async function HomePage() {
         />
         {resolvedSettings.showProcess && <Process />}
         {resolvedSettings.showProjects && <Portfolio projects={projects} />}
+        <MadeForPhone />
         {resolvedSettings.showSkills && <Skills skills={skills} />}
         {resolvedSettings.showResume && <Resume cvUrl={resolvedProfile.cvUrl} />}
+        <FaqAccordion />
         {resolvedSettings.showContact && <Contact profile={resolvedProfile} />}
       </main>
       <Footer

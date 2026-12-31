@@ -8,7 +8,15 @@ import {
 } from '@/lib/actions';
 import { Plus, Trash2, Edit3, Eye, EyeOff } from 'lucide-react';
 
-type SkillCategory = 'FRONTEND' | 'MOBILE' | 'BACKEND' | 'DATABASE' | 'TOOLS';
+type SkillCategory =
+  | 'FRONTEND'
+  | 'MOBILE'
+  | 'BACKEND'
+  | 'DATABASE'
+  | 'TOOLS'
+  | 'SOCIAL_MEDIA'
+  | 'CONTENT'
+  | 'ADVERTISING';
 
 type SkillRecord = {
   id: string;
@@ -20,6 +28,9 @@ type SkillRecord = {
 };
 
 const CATEGORIES: Array<{ key: SkillCategory; label: string }> = [
+  { key: 'SOCIAL_MEDIA', label: 'Social Media' },
+  { key: 'CONTENT', label: 'Content Creation' },
+  { key: 'ADVERTISING', label: 'Paid Advertising' },
   { key: 'FRONTEND', label: 'Frontend' },
   { key: 'MOBILE', label: 'Mobile' },
   { key: 'BACKEND', label: 'Backend' },

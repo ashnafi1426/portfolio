@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -7,6 +7,7 @@ import { submitContactMessageAction } from '@/lib/actions';
 type ContactProps = {
   profile: {
     publicEmail: string;
+    phone?: string | null;
     telegramUrl: string | null;
     linkedinUrl: string | null;
     githubUrl: string | null;
@@ -137,6 +138,39 @@ export function Contact({ profile }: ContactProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
+            <div className="flex flex-wrap gap-2.5 pb-1">
+              {profile.phone && (
+                <>
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+                    className="btn btn-primary text-xs py-2 px-4"
+                  >
+                    <i className="bi bi-telephone-fill"></i>
+                    <span>Call Now</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/${profile.phone.replace(/[^0-9]/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost text-xs py-2 px-4"
+                  >
+                    <i className="bi bi-whatsapp text-accent"></i>
+                    <span>WhatsApp</span>
+                  </a>
+                </>
+              )}
+              {profile.telegramUrl && (
+                <a
+                  href={profile.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost text-xs py-2 px-4"
+                >
+                  <i className="bi bi-telegram text-accent"></i>
+                  <span>Telegram</span>
+                </a>
+              )}
+            </div>
             {contactChannels.map((ch, idx) => (
               <div
                 key={idx}

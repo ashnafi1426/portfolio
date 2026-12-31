@@ -18,6 +18,9 @@ enum SkillCategory {
   BACKEND
   DATABASE
   TOOLS
+  SOCIAL_MEDIA
+  CONTENT
+  ADVERTISING
 }
 
 enum MessageStatus {

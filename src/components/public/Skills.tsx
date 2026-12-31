@@ -5,7 +5,15 @@ import { motion } from 'framer-motion';
 type SkillItem = {
   id: string;
   name: string;
-  category: 'FRONTEND' | 'MOBILE' | 'BACKEND' | 'DATABASE' | 'TOOLS';
+  category:
+    | 'FRONTEND'
+    | 'MOBILE'
+    | 'BACKEND'
+    | 'DATABASE'
+    | 'TOOLS'
+    | 'SOCIAL_MEDIA'
+    | 'CONTENT'
+    | 'ADVERTISING';
   badge: string | null;
 };
 
@@ -15,6 +23,27 @@ const CATEGORY_META: Array<{
   icon: string;
   description: string;
 }> = [
+  {
+    key: 'SOCIAL_MEDIA',
+    title: 'Social Media',
+    icon: 'bi-megaphone-fill',
+    description:
+      'Managing brand presence, content calendars, community replies, and monthly growth reports.',
+  },
+  {
+    key: 'CONTENT',
+    title: 'Content Creation',
+    icon: 'bi-camera-reels-fill',
+    description:
+      'Short-form scripts and hooks, filming, 9:16 vertical video editing, and visual design.',
+  },
+  {
+    key: 'ADVERTISING',
+    title: 'Paid Advertising',
+    icon: 'bi-bullseye',
+    description:
+      'Targeted Meta, TikTok, and Google ad campaigns with audience segmentation and tracking.',
+  },
   {
     key: 'FRONTEND',
     title: 'Frontend',

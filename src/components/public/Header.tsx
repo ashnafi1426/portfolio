@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ChevronDown, Phone, Menu, X, FileDown, Sun, Moon } from 'lucide-react';
+import { ChevronDown, Phone, Menu, X, FileDown, Sun, Moon, Globe } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 type HeaderProps = {
   cvUrl?: string | null;
@@ -18,6 +19,7 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
   const [activeSection, setActiveSection] = useState('home');
   const servicesRef = useRef<HTMLDivElement>(null);
   const { mode, toggleMode } = useTheme();
+  const { locale, toggleLocale } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -199,6 +201,17 @@ export function Header({ cvUrl, phone, services = [] }: HeaderProps) {
               <span>{phone}</span>
             </a>
           )}
+
+          {/* English / Amharic Toggle */}
+          <button
+            onClick={toggleLocale}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111113] text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:border-accent hover:text-accent transition-colors"
+            aria-label="Switch language between English and Amharic"
+            title="English / አማርኛ"
+          >
+            <Globe className="w-3.5 h-3.5 text-accent" />
+            <span>{locale === 'en' ? 'EN' : 'አማ'}</span>
+          </button>
 
           {/* Light / Dark Mode Toggle */}
           <button

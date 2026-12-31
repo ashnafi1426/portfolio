@@ -5,27 +5,27 @@ import { motion } from 'framer-motion';
 const engineeringProcess = [
   {
     step: '01',
-    title: 'Discover & Scope',
+    title: 'Free Call & Discovery',
     description:
-      'Clarify user workflows, target edge cases, and core business requirements before writing code.',
+      'Clarify your business goals, target audience, software requirements, and growth priorities.',
   },
   {
     step: '02',
-    title: 'Plan & Architect',
+    title: 'Plan & Content Calendar',
     description:
-      'Structure clean database schemas, API contracts, and component hierarchies for maintainability.',
+      'Design system architecture, API contracts, or a structured content & ad campaign calendar.',
   },
   {
     step: '03',
-    title: 'Build & Integrate',
+    title: 'Build, Film & Launch',
     description:
-      'Implement modular, mobile-first interfaces with validated APIs and secure authentication.',
+      'Develop your web/mobile product or shoot 9:16 vertical videos and launch targeted ad campaigns.',
   },
   {
     step: '04',
-    title: 'Test & Launch',
+    title: 'Monthly Report & Optimize',
     description:
-      'Verify cross-device behavior, run automated checks, and deploy cleanly to production.',
+      'Track performance, review analytics and conversions, and continuously optimize results.',
   },
 ];
 

@@ -92,7 +92,16 @@ export const serviceSchema = z.object({
 
 export const skillSchema = z.object({
   name: z.string().trim().min(1, 'Skill name is required').max(80),
-  category: z.enum(['FRONTEND', 'MOBILE', 'BACKEND', 'DATABASE', 'TOOLS']),
+  category: z.enum([
+    'FRONTEND',
+    'MOBILE',
+    'BACKEND',
+    'DATABASE',
+    'TOOLS',
+    'SOCIAL_MEDIA',
+    'CONTENT',
+    'ADVERTISING',
+  ]),
   badge: z.string().trim().max(60).optional().default(''),
   icon: z.string().trim().max(60).optional().default(''),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
